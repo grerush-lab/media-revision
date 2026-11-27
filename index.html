@@ -6990,7 +6990,7 @@ function esClickReset(){ esClickLoad(esClickMode, null); }
 </script>
 
 <script src="guide_images.js"></script>
-<script src="questions.js"></script>
+<script src="questions.js?v=20261127b"></script>
 <script src="ex2026.js"></script>
 
 <!-- STICKY RAG BAR -->
@@ -7048,6 +7048,7 @@ function switchTab(id, btn) {
   if (id === 'theorygames') { var nf = document.getElementById('ntgFrame'); if (nf && !nf.getAttribute('src')) nf.setAttribute('src', nf.getAttribute('data-src')); }
   if (id === 'examskills' && typeof esClickLoad === 'function' && !document.querySelector('#esClickPool .es-click-item')) esClickLoad('ml', document.querySelector('.es-click-stagebar button'));
   if (id === 'trickyq' && typeof tqInit === 'function') tqInit();
+  if (id === 'revise' && typeof rvInit === 'function') rvInit();
   if (id === 'genrenarrative') {
     var gf = document.getElementById('gnFrame');
     if (gf && !gf.getAttribute('src')) {
