@@ -3249,67 +3249,234 @@ function buildPastQ() {
   container.innerHTML = html;
 }
 
+// ═══════════════════════════════════════════════════════════
+// WHAT TO REVISE — filters + inline practice
+// ═══════════════════════════════════════════════════════════
 var _reviseHistory = [];
-var _reviseMessages = [
-  'Here\'s your revision focus for today:',
-  'How about working on this today?',
-  'A good one to practise:',
-  'Your revision suggestion:'
+var _rvCurrent = null;
+
+function _rvPlain(s) { return String(s || '').replace(/<[^>]+>/g, ' '); }
+function _rvCore(q) { return _rvPlain(q.question + ' ' + q.product + ' ' + (q.texts || []).join(' ')); }
+function _rvAll(q) { return _rvCore(q) + ' ' + _rvPlain((q.points || []).join(' ') + ' ' + (q.must || []).join(' ')); }
+
+// Question-type tags. Each tests the question itself (not the answer) unless noted.
+var RV_TOPICS = [
+  {k:'ml',   label:'Media language', test:function(q){ return q.topic==='Media Language' || /media language|genre convention|narrative/i.test(_rvPlain(q.question)) || (q.topic==='Television' && /\(a\)/.test(q.qnum)); }},
+  {k:'rep',  label:'Representation', test:function(q){ return q.topic==='Representation' || /represent|stereotyp/i.test(_rvPlain(q.question)) || (q.topic==='Television' && !/\(a\)/.test(q.qnum)); }},
+  {k:'ind',  label:'Industry',       test:function(q){ return q.topic==='Industry' || /industr|ownership|regulat|funding|distribut|produc(ed|tion) by|public service|commercial/i.test(_rvPlain(q.question)); }},
+  {k:'aud',  label:'Audience',       test:function(q){ return q.topic==='Audience' || /audience/i.test(_rvPlain(q.question)); }},
+  {k:'ctx',  label:'Context',        test:function(q){ return q.topic==='Context' || /context|time in which|reflect|historical|social and cultural/i.test(_rvPlain(q.question)); }},
+  {k:'conv', label:'Convergence',    test:function(q){ return /convergen/i.test(_rvAll(q)); }},
+  {k:'cmp',  label:'Comparison',     test:function(q){ return /compar|similar|differen/i.test(_rvPlain(q.question)); }}
 ];
 
-function getSuggestion() {
-  var compFilter = document.getElementById('reviseComp').value;
-  var focusFilter = document.getElementById('reviseFocus').value;
+// Set-text groups. Grouped so that a text with only a couple of past questions
+// (e.g. No Time to Die) sits alongside the texts that use the same knowledge (Spectre).
+var RV_TEXTS = [
+  {k:'bond',   label:'🎬 Bond films',         re:/spectre|no time to die|golden gun|007|\bbond\b|film industry|film poster/i},
+  {k:'games',  label:'🎮 Video games',        re:/fortnite|pok[eé]mon|video game|epic games/i},
+  {k:'news',   label:'📰 Newspapers',         re:/\bthe sun\b|thesun|guardian|daily mirror|newspaper/i},
+  {k:'mags',   label:'📖 Magazines',          re:/\bgq\b|vogue|pride magazine|glamour|magazine/i},
+  {k:'ads',    label:'📢 Adverts',            re:/quality street|this girl can|axe|advert/i},
+  {k:'radio',  label:'📻 Radio / The Archers', re:/archers|radio/i},
+  {k:'crime',  label:'🔍 Crime drama',        re:/luther|sweeney|trigger point|crime drama/i},
+  {k:'sitcom', label:'😂 Sitcoms',            re:/it crowd|mobeen|modern family|friends|kimmy|sitcom/i},
+  {k:'mv',     label:'🎵 Music videos',       re:/music video|roar|bad blood|uptown funk|\bfreedom\b|intentions|good as hell|the man|superheroes|\brio\b|black or white|waterfalls|\btlc\b/i},
+  {k:'web',    label:'💻 Artist websites & social media', test:function(q){ return q.comp===2 && q.sec==='B' && /website|social media|online/i.test(_rvCore(q)); }}
+];
+RV_TEXTS.forEach(function(g){ if (!g.test) g.test = function(q){ return g.re.test(_rvCore(q)); }; });
 
-  var pool = questions.filter(function(q) {
-    if (compFilter && String(q.comp) !== compFilter) return false;
-    if (q.marks < 5) return false;
-    return true;
-  });
+var _rvSel = {comp:'', topic:[], text:[], len:'', rag:''};
 
-  if (focusFilter === 'red' || focusFilter === 'amber') {
-    var rated = pool.filter(function(q) {
-      return ratings[q.id] === 'red' || (focusFilter === 'amber' && ratings[q.id] === 'amber');
-    });
-    if (rated.length > 0) pool = rated;
+function _rvBase() { return questions.filter(function(q){ return q.marks >= 4; }); }
+
+function _rvMatch(q, skip) {
+  if (skip!=='comp' && _rvSel.comp && String(q.comp)!==_rvSel.comp) return false;
+  if (skip!=='len' && _rvSel.len) {
+    if (_rvSel.len==='short' && q.marks>5) return false;
+    if (_rvSel.len==='mid' && (q.marks<8 || q.marks>12)) return false;
+    if (_rvSel.len==='long' && q.marks<20) return false;
   }
+  if (skip!=='rag' && _rvSel.rag) {
+    var r = ratings[q.id];
+    if (_rvSel.rag==='red' && r!=='red') return false;
+    if (_rvSel.rag==='amber' && r!=='amber' && r!=='red') return false;
+    if (_rvSel.rag==='new' && r) return false;
+  }
+  if (skip!=='topic' && _rvSel.topic.length && !_rvSel.topic.some(function(k){ return RV_TOPICS.filter(function(t){return t.k===k;})[0].test(q); })) return false;
+  if (skip!=='text' && _rvSel.text.length && !_rvSel.text.some(function(k){ return RV_TEXTS.filter(function(t){return t.k===k;})[0].test(q); })) return false;
+  if (skip!=='search') {
+    var s = (document.getElementById('rvSearch')||{}).value;
+    if (s && s.trim()) {
+      var fold = function(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); };
+      var phrase = fold(s.trim()).replace(/\s+/g,' '), hay = fold(_rvAll(q)).replace(/\s+/g,' ');
+      if (hay.indexOf(phrase) === -1) return false;
+    }
+  }
+  return true;
+}
 
-  var recent = _reviseHistory.slice(-5).map(function(r) { return r.id; });
-  var fresh = pool.filter(function(q) { return recent.indexOf(q.id) === -1; });
-  if (fresh.length > 0) pool = fresh;
+function rvPool() { return _rvBase().filter(function(q){ return _rvMatch(q); }); }
 
-  if (pool.length === 0) {
-    var sug = document.getElementById('reviseSuggestion');
-    sug.style.display = 'block';
-    sug.innerHTML = '<div style="background:var(--card);border:1px solid var(--border);border-radius:2px;padding:1.2rem;text-align:center;color:var(--muted);font-size:0.88rem;">No questions match those filters — try broadening your selection.</div>';
+function rvInit() {
+  var tWrap = document.querySelector('.rv-chips[data-group="topic"]');
+  var xWrap = document.querySelector('.rv-chips[data-group="text"]');
+  if (!tWrap || tWrap.dataset.built) return;
+  tWrap.dataset.built = '1';
+  tWrap.innerHTML = RV_TOPICS.map(function(t){ return '<button class="rv-chip" data-v="'+t.k+'">'+t.label+'<span class="n"></span></button>'; }).join('');
+  xWrap.innerHTML = RV_TEXTS.map(function(t){ return '<button class="rv-chip" data-v="'+t.k+'">'+t.label+'<span class="n"></span></button>'; }).join('');
+  document.querySelectorAll('#tab-revise .rv-chips').forEach(function(wrap){
+    wrap.addEventListener('click', function(e){
+      var b = e.target.closest('.rv-chip'); if (!b) return;
+      var g = wrap.dataset.group, v = b.dataset.v;
+      if (wrap.dataset.single) {
+        _rvSel[g] = v;
+        wrap.querySelectorAll('.rv-chip').forEach(function(c){ c.classList.toggle('on', c===b); });
+      } else {
+        var arr = _rvSel[g], i = arr.indexOf(v);
+        if (i > -1) arr.splice(i,1); else arr.push(v);
+        b.classList.toggle('on', i === -1);
+      }
+      rvUpdate();
+    });
+  });
+  rvUpdate();
+}
+
+function rvUpdate() {
+  // Live counts on each multi-select chip, given every OTHER filter
+  [['topic',RV_TOPICS],['text',RV_TEXTS]].forEach(function(pair){
+    var base = _rvBase().filter(function(q){ return _rvMatch(q, pair[0]); });
+    document.querySelectorAll('.rv-chips[data-group="'+pair[0]+'"] .rv-chip').forEach(function(c){
+      var def = pair[1].filter(function(t){return t.k===c.dataset.v;})[0];
+      var n = base.filter(def.test).length;
+      c.querySelector('.n').textContent = n;
+      c.classList.toggle('zero', n===0 && !c.classList.contains('on'));
+    });
+  });
+  var n = rvPool().length;
+  var cnt = document.getElementById('rvCount');
+  if (cnt) cnt.textContent = n + ' question' + (n===1?'':'s') + ' match';
+  var go = document.querySelector('#tab-revise .rv-go'); if (go) go.disabled = n===0;
+  rvHint(n);
+}
+
+// When a search finds only a few questions, point to the wider group that uses the same knowledge
+function rvHint(n) {
+  var el = document.getElementById('rvHint'); if (!el) return;
+  var s = ((document.getElementById('rvSearch')||{}).value || '').trim();
+  el.className = 'rv-hint'; el.innerHTML = '';
+  if (!s || n >= 4) return;
+  var grp = RV_TEXTS.filter(function(g){ return g.re && g.re.test(s) && _rvSel.text.indexOf(g.k)===-1; })[0];
+  if (!grp) return;
+  var saved = _rvSel.text.slice(); _rvSel.text = [grp.k];
+  var inp = document.getElementById('rvSearch'), v = inp.value; inp.value = '';
+  var m = rvPool().length;
+  inp.value = v; _rvSel.text = saved;
+  if (m <= n) return;
+  el.className = 'rv-hint show';
+  el.innerHTML = 'Only ' + n + ' past question' + (n===1?'':'s') + ' mention "' + s.replace(/</g,'&lt;') + '". The same knowledge works for the <b>' + grp.label + '</b> group (' + m + ' questions), so any of those is good practice. <button onclick="rvUseGroup(\'' + grp.k + '\')">Show all ' + m + ' →</button>';
+}
+
+function rvUseGroup(k) {
+  document.getElementById('rvSearch').value = '';
+  _rvSel.text = [k];
+  document.querySelectorAll('.rv-chips[data-group="text"] .rv-chip').forEach(function(c){ c.classList.toggle('on', c.dataset.v===k); });
+  rvUpdate();
+}
+
+function rvReset() {
+  _rvSel = {comp:'', topic:[], text:[], len:'', rag:''};
+  document.getElementById('rvSearch').value = '';
+  document.querySelectorAll('#tab-revise .rv-chips').forEach(function(w){
+    w.querySelectorAll('.rv-chip').forEach(function(c){ c.classList.toggle('on', !!w.dataset.single && c.dataset.v===''); });
+  });
+  rvUpdate();
+}
+
+function getSuggestion() {
+  rvInit();
+  var pool = rvPool();
+  var sug = document.getElementById('reviseSuggestion');
+  if (!pool.length) {
+    sug.innerHTML = '<div class="rv-card"><div class="rv-card-body" style="text-align:center;color:var(--muted);font-size:.88rem;">No questions match those filters. Try removing one.</div></div>';
     return;
   }
+  var recent = _reviseHistory.slice(-5).map(function(r){ return r.id; });
+  if (_rvCurrent) recent.push(_rvCurrent.id);
+  var fresh = pool.filter(function(q){ return recent.indexOf(q.id) === -1; });
+  if (fresh.length) pool = fresh;
+  rvShow(pool[Math.floor(Math.random() * pool.length)]);
+}
 
-  var q = pool[Math.floor(Math.random() * pool.length)];
-  _reviseHistory.push(q);
-
-  var msg = _reviseMessages[Math.floor(Math.random() * _reviseMessages.length)];
+function rvShow(q, fromHistory) {
+  if (_rvCurrent && !fromHistory && _rvCurrent.id !== q.id) _reviseHistory.push(_rvCurrent);
+  _rvCurrent = q;
   var compCol = q.comp === 1 ? '#7B1D1D' : '#1e3a5c';
   var rag = ratings[q.id];
-  var ragBadge = rag ? ' <span style="font-size:0.9rem;">'+(rag==='red'?'🔴':rag==='amber'?'🟡':'🟢')+'</span>' : '';
+  var minH = q.marks>=20?220:q.marks>=10?160:110;
+  var main = document.getElementById('ta-'+q.id);
+  var saved = main ? main.value : '';
+  var esc = function(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var tags = RV_TOPICS.filter(function(t){ return t.test(q); }).map(function(t){ return '<span>'+t.label+'</span>'; }).join('');
+  var levels = (q.levels && q.levels.length) ? q.levels.map(function(l){
+      return '<div class="ms-level-row"><div class="ms-level-marks '+(q.comp===2?'c2':'')+'">'+(Array.isArray(l)?l[0]:l.marks)+'</div><div class="ms-level-desc">'+(Array.isArray(l)?l[1]:l.desc)+'</div></div>';
+    }).join('') : '';
+  var sel = function(c){ return rag===c ? ' selected' : ''; };
 
-  var sug = document.getElementById('reviseSuggestion');
-  sug.style.display = 'block';
-  sug.innerHTML = '<div style="background:var(--card);border:1px solid var(--border);border-radius:2px;overflow:hidden;text-align:left;">'
-    + '<div style="background:'+compCol+';color:white;padding:0.6rem 1rem;font-family:monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:2px;">'+msg+'</div>'
-    + '<div style="padding:1rem 1.2rem;">'
-    + '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">'
-    + '<span style="background:'+compCol+';color:white;font-family:monospace;font-size:0.62rem;padding:0.12rem 0.45rem;border-radius:2px;">C'+q.comp+'</span>'
-    + '<span style="background:var(--accent);color:white;font-family:monospace;font-size:0.62rem;padding:0.12rem 0.45rem;border-radius:2px;">'+q.marks+' marks</span>'
-    + '<span style="background:#555;color:white;font-family:monospace;font-size:0.62rem;padding:0.12rem 0.45rem;border-radius:2px;">'+q.topic+'</span>'
-    + '<span style="font-family:monospace;font-size:0.62rem;color:var(--muted);">'+q.year+ragBadge+'</span>'
+  var html = '<div class="rv-card">'
+    + '<div class="rv-card-top" style="background:'+compCol+';"><span>C'+q.comp+' · Section '+q.sec+'</span><span>'+q.marks+' marks</span><span>'+q.year+' '+q.qnum+'</span>'+tags
+    + (rag ? '<span>'+(rag==='red'?'🔴':rag==='amber'?'🟡':'🟢')+'</span>' : '') + '</div>'
+    + '<div class="rv-card-body">'
+    + '<div class="rv-product">'+q.product+'</div>'
+    + '<p class="rv-q">'+q.question+'</p>'
+    + (q.must && q.must.length ? '<div class="q-must-label">In your answer, you must:</div>'+q.must.map(function(b){return '<p class="q-bullet">• '+b+'</p>';}).join('') : '')
+    + '<textarea id="rv-ta" style="min-height:'+minH+'px" placeholder="Write your answer here…" oninput="rvType(this)">'+esc(saved)+'</textarea>'
+    + '<div class="rv-wc" id="rv-wc"></div>'
+    + '<div class="rv-btns">'
+    + '<button class="rv-btn primary" onclick="rvToggle(\'rv-ms\')">Show indicative content</button>'
+    + (levels ? '<button class="rv-btn" onclick="rvToggle(\'rv-lv\')">Levels</button>' : '')
+    + (q.tip && q.tip.length ? '<button class="rv-btn" onclick="rvToggle(\'rv-tip\')">💡 Exam tip</button>' : '')
+    + '<button class="rv-btn next" onclick="getSuggestion()">Next question →</button>'
     + '</div>'
-    + '<p style="font-size:0.92rem;line-height:1.6;color:var(--ink);margin:0 0 0.8rem;">'+q.question+'</p>'
-    + '<button onclick="goToQuestion(\'' + q.id + '\')" style="font-family:monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;background:var(--ink);color:var(--paper);border:none;padding:0.45rem 0.9rem;border-radius:2px;cursor:pointer;margin-right:0.5rem;">Go to question →</button>'
-    + '<button onclick="getSuggestion()" style="font-family:monospace;font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;background:transparent;color:var(--ink);border:1.5px solid var(--border);padding:0.4rem 0.9rem;border-radius:2px;cursor:pointer;">Try another</button>'
+    + (q.tip && q.tip.length ? '<div class="rv-panel" id="rv-tip"><div class="rv-panel-head">💡 Exam technique</div>'+q.tip.map(function(t){return '<div class="tip-item">'+t+'</div>';}).join('')+'</div>' : '')
+    + (levels ? '<div class="rv-panel" id="rv-lv"><div class="rv-panel-head">Levels</div>'+levels+'</div>' : '')
+    + '<div class="rv-panel" id="rv-ms"><div class="rv-panel-head">Indicative content</div>'
+    + '<p class="ms-intro">Not prescriptive: all valid alternatives are rewarded. Points from the official WJEC/Eduqas mark scheme.</p>'
+    + q.points.map(function(p){ return '<div class="ms-point">'+p+'</div>'; }).join('')
+    + '<div class="self-assess"><div class="sa-label">How did you do?</div><div class="sa-buttons">'
+    + '<button class="sa-btn sa-btn-red'+sel('red')+'" onclick="rvRate(\'red\',this)">🔴 Missed it</button>'
+    + '<button class="sa-btn sa-btn-amber'+sel('amber')+'" onclick="rvRate(\'amber\',this)">🟡 Partial</button>'
+    + '<button class="sa-btn sa-btn-green'+sel('green')+'" onclick="rvRate(\'green\',this)">🟢 Got it</button>'
+    + '</div></div></div>'
+    + '<button class="rv-open-full" onclick="goToQuestion(\''+q.id+'\')">Open the full card in Past Questions (example answers)</button>'
     + '</div></div>';
 
+  var sug = document.getElementById('reviseSuggestion');
+  sug.innerHTML = html;
+  rvType(document.getElementById('rv-ta'), true);
   updateReviseHistory();
+  sug.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function rvToggle(id) { var el = document.getElementById(id); if (el) el.classList.toggle('open'); }
+
+// Keep the answer in sync with the same question in the Past Questions tab
+function rvType(el, quiet) {
+  var w = el.value.trim()===''?0:el.value.trim().split(/\s+/).length;
+  document.getElementById('rv-wc').textContent = w + ' word' + (w===1?'':'s');
+  if (quiet || !_rvCurrent) return;
+  var main = document.getElementById('ta-'+_rvCurrent.id);
+  if (main) { main.value = el.value; onType(_rvCurrent.id, main); }
+}
+
+function rvRate(val, btn) {
+  if (!_rvCurrent) return;
+  btn.parentNode.querySelectorAll('.sa-btn').forEach(function(b){ b.classList.toggle('selected', b===btn); });
+  var card = document.getElementById('card-'+_rvCurrent.id);
+  var mainBtn = card && card.querySelector('.sa-btn-'+val);
+  if (mainBtn) rate(mainBtn); else { ratings[_rvCurrent.id] = val; updateRagBar(); }
+  rvUpdate();
 }
 
 function goToQuestion(qid) {
@@ -3332,15 +3499,45 @@ function goToQuestion(qid) {
       }, 150);
     }
   }, 200);
+  // One-tap return to where the student was
+  var back = document.getElementById('rvBack');
+  if (!back) {
+    back = document.createElement('button');
+    back.id = 'rvBack'; back.className = 'rv-back';
+    back.textContent = '← Back to What to Revise';
+    back.onclick = function() {
+      back.remove();
+      var btn = Array.prototype.filter.call(document.querySelectorAll('.tab-btn'), function(b){ return /What to Revise/.test(b.textContent); })[0];
+      switchTab('revise', btn);
+      setTimeout(function(){ var s = document.getElementById('reviseSuggestion'); if (s) s.scrollIntoView({block:'start'}); }, 150);
+    };
+    document.body.appendChild(back);
+  }
 }
 
 function updateReviseHistory() {
   var container = document.getElementById('reviseHistory');
-  if (!container || _reviseHistory.length <= 1) { if(container) container.innerHTML=''; return; }
-  var recent = _reviseHistory.slice(-6,-1).reverse();
-  container.innerHTML = '<div style="font-family:monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:0.5rem;">Previously suggested</div>'
-    + recent.map(function(q) { return '<div style="font-size:0.8rem;color:var(--muted);padding:0.3rem 0;border-bottom:1px solid var(--border);">C'+q.comp+' · '+q.topic+' · '+q.year+'</div>'; }).join('');
+  if (!container) return;
+  var recent = _reviseHistory.slice(-5).reverse();
+  if (!recent.length) { container.innerHTML = ''; return; }
+  container.innerHTML = '<div style="font-family:monospace;font-size:0.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:0.3rem;">Earlier this session (tap to go back)</div>'
+    + recent.map(function(q) {
+        var r = ratings[q.id];
+        return '<button class="rv-hist-item" onclick="rvShowById(\''+q.id+'\')">'+(r==='red'?'🔴 ':r==='amber'?'🟡 ':r==='green'?'🟢 ':'')+'C'+q.comp+' · '+q.year+' '+q.qnum+' · '+q.product+'</button>';
+      }).join('');
 }
+
+function rvShowById(id) {
+  var q = questions.filter(function(x){ return x.id===id; })[0];
+  if (!q) return;
+  _reviseHistory = _reviseHistory.filter(function(x){ return x.id!==id; });
+  if (_rvCurrent) _reviseHistory.push(_rvCurrent);
+  _rvCurrent = null;
+  rvShow(q, true);
+}
+
+document.addEventListener('DOMContentLoaded', rvInit);
+if (document.readyState !== 'loading') setTimeout(rvInit, 0);
 
 
 // Back to top button

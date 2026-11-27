@@ -664,6 +664,51 @@
   .reg-open { font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color: var(--ink); background: var(--gold); padding:0.55rem 0.9rem; border-radius:2px; text-decoration:none; white-space:nowrap; }
   .reg-open:hover { background: var(--paper); }
   .reg-frame { display:block; width:100%; height:1800px; border:1px solid var(--border); border-radius:2px; background: var(--paper); }
+
+  /* ── What to Revise (inline practice) ── */
+  .rv-wrap { max-width: 760px; margin: 0 auto; padding: 1.2rem 0 2rem; }
+  .rv-head { text-align:center; margin-bottom:1rem; }
+  .rv-head h2 { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:700; margin:0 0 .3rem; }
+  .rv-head p { font-size:.85rem; color:var(--muted); margin:0; }
+  .rv-filters { background:var(--card); border:1px solid var(--border); border-radius:2px; padding:.9rem 1rem; }
+  .rv-row { display:grid; grid-template-columns:110px 1fr; gap:.6rem; align-items:start; padding:.4rem 0; border-bottom:1px dashed var(--border); }
+  .rv-label { font-family:'IBM Plex Mono',monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); padding-top:.35rem; }
+  .rv-chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .rv-chip { font-family:'IBM Plex Mono',monospace; font-size:.68rem; padding:.3rem .6rem; border:1.5px solid var(--border); background:var(--paper); color:var(--ink); border-radius:2px; cursor:pointer; }
+  .rv-chip:hover { border-color:var(--ink); }
+  .rv-chip.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .rv-chip.zero { opacity:.4; }
+  .rv-chip .n { opacity:.65; margin-left:.25rem; }
+  .rv-search { width:100%; box-sizing:border-box; font-family:'IBM Plex Mono',monospace; font-size:.75rem; padding:.4rem .6rem; border:1.5px solid var(--border); background:var(--paper); color:var(--ink); border-radius:2px; }
+  .rv-hint { font-size:.8rem; color:var(--ink); background:#fbf3dc; border-left:3px solid var(--gold); padding:.5rem .7rem; margin-top:.6rem; display:none; }
+  .rv-hint.show { display:block; }
+  .rv-hint button { font:inherit; font-weight:700; background:none; border:none; color:var(--accent); cursor:pointer; text-decoration:underline; padding:0; }
+  .rv-bar { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; margin-top:.8rem; }
+  .rv-count { font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--muted); flex:1; }
+  .rv-clear { font-family:'IBM Plex Mono',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.5px; background:transparent; color:var(--muted); border:none; cursor:pointer; text-decoration:underline; }
+  .rv-go { font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:2px; background:var(--ink); color:var(--paper); border:none; padding:.55rem 1.2rem; border-radius:2px; cursor:pointer; }
+  .rv-go:disabled { opacity:.4; cursor:default; }
+  .rv-card { background:var(--card); border:1px solid var(--border); border-radius:2px; margin-top:1rem; overflow:hidden; }
+  .rv-card-top { color:white; padding:.55rem 1rem; display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:.62rem; text-transform:uppercase; letter-spacing:1.5px; }
+  .rv-card-top span { background:rgba(255,255,255,.18); padding:.1rem .45rem; border-radius:2px; }
+  .rv-card-body { padding:1rem 1.1rem; }
+  .rv-product { font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--muted); margin-bottom:.4rem; }
+  .rv-q { font-size:.95rem; line-height:1.6; margin:0 0 .6rem; }
+  .rv-card textarea { width:100%; box-sizing:border-box; font-family:inherit; font-size:.88rem; line-height:1.5; padding:.6rem; border:1.5px solid var(--border); border-radius:2px; background:var(--paper); color:var(--ink); resize:vertical; }
+  .rv-wc { font-family:'IBM Plex Mono',monospace; font-size:.62rem; color:var(--muted); text-align:right; margin:.2rem 0 .6rem; }
+  .rv-btns { display:flex; gap:.4rem; flex-wrap:wrap; }
+  .rv-btn { font-family:'IBM Plex Mono',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:1.2px; padding:.45rem .8rem; border:1.5px solid var(--border); background:transparent; color:var(--ink); border-radius:2px; cursor:pointer; }
+  .rv-btn.primary { background:var(--accent); border-color:var(--accent); color:white; }
+  .rv-btn.next { margin-left:auto; background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .rv-panel { display:none; margin-top:.9rem; border-top:1px solid var(--border); padding-top:.8rem; }
+  .rv-panel.open { display:block; }
+  .rv-panel-head { font-family:'Syne',sans-serif; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:.5rem; }
+  .rv-open-full { display:inline-block; margin-top:.8rem; font-family:'IBM Plex Mono',monospace; font-size:.62rem; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0; }
+  #reviseHistory { margin-top:1.2rem; }
+  .rv-hist-item { display:block; width:100%; text-align:left; font-size:.8rem; color:var(--ink); background:none; border:none; border-bottom:1px solid var(--border); padding:.4rem 0; cursor:pointer; }
+  .rv-hist-item:hover { color:var(--accent); }
+  .rv-back { position:fixed; left:1rem; bottom:4.5rem; z-index:999; font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:1.5px; background:var(--ink); color:var(--paper); border:none; padding:.6rem 1rem; border-radius:2px; cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.25); }
+  @media (max-width:560px) { .rv-row { grid-template-columns:1fr; gap:.3rem; } .rv-label{padding-top:0;} .rv-btn.next{margin-left:0;} }
 </style>
 
 <style>
@@ -1719,25 +1764,61 @@ body.es-coach-on .es-click-slot .coach-example{display:block}
 </div>
 <!-- WHAT TO REVISE TAB -->
 <div class="tab-section" id="tab-revise">
-  <div style="text-align:center;padding:2rem 1rem 1rem;">
-    <div style="font-size:3rem;margin-bottom:0.5rem;">🎲</div>
-    <h2 style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin:0 0 0.4rem;">What should I revise today?</h2>
-    <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1.5rem;">Click the button and get a personalised suggestion based on your RAG ratings.</p>
-    <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;">
-      <select id="reviseComp" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;padding:0.4rem 0.8rem;border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:2px;">
-        <option value="">Any component</option>
-        <option value="1">Component 1 only</option>
-        <option value="2">Component 2 only</option>
-      </select>
-      <select id="reviseFocus" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;padding:0.4rem 0.8rem;border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:2px;">
-        <option value="any">Mixed bag</option>
-        <option value="red">🔴 Things I struggle with</option>
-        <option value="amber">🟡 Things I am unsure about</option>
-      </select>
-      <button onclick="getSuggestion()" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;text-transform:uppercase;letter-spacing:2px;background:var(--ink);color:var(--paper);border:none;padding:0.5rem 1.2rem;border-radius:2px;cursor:pointer;">🎲 Suggest something</button>
+  <div class="rv-wrap">
+    <div class="rv-head">
+      <h2>🎲 What should I revise today?</h2>
+      <p>Pick what you want to practise, get a question, answer it here and check the indicative content without leaving this page.</p>
     </div>
-    <div id="reviseSuggestion" style="display:none;max-width:560px;margin:0 auto;"></div>
-    <div id="reviseHistory" style="max-width:560px;margin:1.5rem auto 0;"></div>
+
+    <div class="rv-filters">
+      <div class="rv-row">
+        <span class="rv-label">Component</span>
+        <div class="rv-chips" data-group="comp" data-single="1">
+          <button class="rv-chip on" data-v="">Any</button>
+          <button class="rv-chip" data-v="1">Component 1</button>
+          <button class="rv-chip" data-v="2">Component 2</button>
+        </div>
+      </div>
+      <div class="rv-row">
+        <span class="rv-label">Question type</span>
+        <div class="rv-chips" data-group="topic"></div>
+      </div>
+      <div class="rv-row">
+        <span class="rv-label">Set texts</span>
+        <div class="rv-chips" data-group="text"></div>
+      </div>
+      <div class="rv-row">
+        <span class="rv-label">Length</span>
+        <div class="rv-chips" data-group="len" data-single="1">
+          <button class="rv-chip on" data-v="">Any</button>
+          <button class="rv-chip" data-v="short">Short (4–5 marks)</button>
+          <button class="rv-chip" data-v="mid">Medium (8–12)</button>
+          <button class="rv-chip" data-v="long">Extended (20–25)</button>
+        </div>
+      </div>
+      <div class="rv-row">
+        <span class="rv-label">My ratings</span>
+        <div class="rv-chips" data-group="rag" data-single="1">
+          <button class="rv-chip on" data-v="">Mixed bag</button>
+          <button class="rv-chip" data-v="red">🔴 Things I struggle with</button>
+          <button class="rv-chip" data-v="amber">🟡 Unsure about</button>
+          <button class="rv-chip" data-v="new">⚪ Not tried yet</button>
+        </div>
+      </div>
+      <div class="rv-row">
+        <span class="rv-label">Search</span>
+        <input id="rvSearch" class="rv-search" type="search" placeholder="Type a text or idea, e.g. TLC, Fortnite, gender, regulation…" oninput="rvUpdate()">
+      </div>
+      <div class="rv-hint" id="rvHint"></div>
+      <div class="rv-bar">
+        <span id="rvCount" class="rv-count"></span>
+        <button class="rv-clear" onclick="rvReset()">Clear filters</button>
+        <button class="rv-go" onclick="getSuggestion()">🎲 Suggest a question</button>
+      </div>
+    </div>
+
+    <div id="reviseSuggestion"></div>
+    <div id="reviseHistory"></div>
   </div>
 </div>
 
