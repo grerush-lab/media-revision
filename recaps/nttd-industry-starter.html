@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>No Time to Die Industry Starter — GCSE Media</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one projector-sized dossier sheet on a night-blue desk — clue on top, the answer stamps in below */
+:root{
+  --desk:#0e1a2b; --desk-2:#16263d; --desk-line:#24395a;
+  --paper:#f1e6c8; --ink:#1f1b14; --ink-soft:#5b5140;
+  --stamp:#c33a2f; --brass:#d6ab4f; --steel:#9db2c9; --good:#2f8a57;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--paper);font-family:var(--f-body);line-height:1.4;
+  background-image:radial-gradient(1200px 500px at 70% -10%,#1d3456 0%,transparent 60%)}
+.wrap{max-width:1200px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 22px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+h1{font-family:var(--f-display);font-weight:900;font-size:clamp(36px,5vw,60px);line-height:.9;margin:4px 0 0}
+h1 span{color:var(--brass)}
+.clock{font-family:var(--f-display);font-weight:900;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--brass);font-variant-numeric:tabular-nums;background:var(--desk-2);border:1px solid var(--desk-line);border-radius:12px;padding:6px 18px}
+.clock.low{color:var(--stamp)}
+
+.sheet{flex:1;background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:18px;position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tag b{color:var(--stamp)}
+.dots{display:flex;gap:7px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.done{background:var(--ink)}
+.dots i.now{background:var(--brass);border-color:var(--brass)}
+
+.clue{font-size:clamp(28px,4.4vw,56px);font-weight:700;line-height:1.2;text-wrap:balance;margin:0;max-width:30ch}
+.answer{min-height:clamp(120px,16vw,190px);display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:2px dashed var(--ink-soft);padding-top:18px}
+.answer .term{font-family:var(--f-display);font-weight:900;font-size:clamp(52px,8.5vw,110px);line-height:.9;color:var(--stamp);display:inline-block;transform-origin:left center;animation:stampin .4s cubic-bezier(.2,1.6,.4,1)}
+.answer .ex{font-size:clamp(17px,2vw,24px);color:var(--ink-soft)}
+.answer .ex b{color:var(--ink)}
+.answer .wait{font-family:var(--f-mono);font-size:clamp(14px,1.6vw,18px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+@keyframes stampin{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
+.btn{border:0;border-radius:12px;padding:14px 24px;font-weight:700;font-size:20px;background:var(--ink);color:var(--paper)}
+.btn.red{background:var(--stamp);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.keys{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);margin-left:auto}
+
+.intro{display:grid;gap:16px;align-content:center;flex:1}
+.intro p{font-size:clamp(20px,2.4vw,28px);margin:0;max-width:40ch}
+.big{font-family:var(--f-display);font-weight:900;font-size:clamp(60px,10vw,130px);line-height:.85}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.recap div{background:#fffaf0;border-left:5px solid var(--stamp);border-radius:8px;padding:10px 12px;font-size:15px}
+.recap div b{display:block;font-family:var(--f-display);font-size:24px;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Starter · No Time to Die · Media Industries</div>
+      <h1>Mission: <span>Film Industry</span></h1>
+    </div>
+    <div class="clock" id="clock" aria-live="off">5:00</div>
+  </header>
+
+  <main class="sheet" id="sheet"></main>
+</div>
+
+<script>
+const POOL=[
+ ["How much a film costs to make.","Budget / funding","No Time to Die: around <b>$250–301 million</b>."],
+ ["Made to make a profit.","Commercial","NTTD grossed over <b>$774 million</b>."],
+ ["As large an audience as possible.","Mass audience","The opposite of a niche audience."],
+ ["A small, specific audience.","Niche audience","Usually targeted by independent films."],
+ ["Made by a big company to appeal to a mass audience.","Mainstream","No Time to Die is <b>mainstream</b>."],
+ ["Made by a small company, usually for a niche audience.","Independent","The opposite of mainstream."],
+ ["A series or collection of related films in succession.","Franchise","NTTD is the <b>25th</b> Bond film."],
+ ["Stage 1: creating ideas, buying the rights, writing the screenplay, finding the money.","Development","First of the five stages."],
+ ["Stage 2: building sets, choosing locations, casting, hiring the crew.","Pre-production","Getting ready to film."],
+ ["Stage 4: editing, adding sound and visual effects.","Post-production","After filming, before release."],
+ ["Making a film available to watch, including marketing, cinemas, DVD and streaming.","Distribution","<b>Universal Pictures</b> distributed NTTD in the UK and internationally."],
+ ["The British company that produced No Time to Die. Its name means “Everything Or Nothing”.","EON Productions","Co-owns the Bond rights with <b>MGM</b>."],
+ ["The company that bought MGM in 2022, so it can stream the Bond films.","Amazon","On Prime Video."],
+ ["The parent company that owns Universal.","Comcast","Universal is itself a conglomerate."],
+ ["A large company that owns many smaller companies in different media industries.","Conglomerate","<b>Universal</b>: film, TV, music, theme parks."],
+ ["The smaller companies owned by a conglomerate.","Subsidiaries","e.g. Universal Music Group."],
+ ["Different parts of the same company working together to promote each other.","Synergy","Billie Eilish's theme on <b>Interscope</b>, owned by Universal Music Group."],
+ ["Showing the film to audiences, e.g. in cinemas.","Exhibition","Production → Distribution → <b>Exhibition</b>."],
+ ["The money a film makes during its cinema release.","Box office takings","Shared with the distributor on a percentage basis."],
+ ["The text on a poster that credits the cast, crew, producers and distributors.","Billing block","Names EON, MGM, Universal and United Artists Releasing."],
+ ["One company controls more than one stage of production, distribution or exhibition.","Vertical integration","<b>Netflix</b> makes its own shows and streams them."],
+ ["A company grows by buying other companies at the same level of the industry.","Horizontal integration","<b>Disney</b> bought Pixar, Marvel and Lucasfilm."]
+];
+// always include the two integration terms; fill the rest at random
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=10, MUST=["Vertical integration","Horizontal integration"];
+let set=[], i=0, shown=false, secs=300, tick=null;
+const $=s=>document.querySelector(s), sheet=$("#sheet");
+
+function newSet(){ const must=POOL.filter(p=>MUST.includes(p[1])); const rest=shuffle(POOL.filter(p=>!MUST.includes(p[1]))).slice(0,N-must.length); set=shuffle([...rest,...must]); }
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function startClock(){ clearInterval(tick); secs=300; $("#clock").textContent=fmt(secs); $("#clock").classList.remove("low");
+  tick=setInterval(()=>{ secs=Math.max(0,secs-1); $("#clock").textContent=fmt(secs); if(secs<=30)$("#clock").classList.add("low"); if(!secs)clearInterval(tick); },1000); }
+
+function intro(){ newSet(); i=0; shown=false; clearInterval(tick); $("#clock").textContent="5:00"; $("#clock").classList.remove("low");
+  sheet.innerHTML=`<div class="intro"><span class="tag">Starter</span><div class="big">10 terms.<br>5 minutes.</div>
+   <p>Read the definition. Write the key term on your mini whiteboard, or shout it out, before it's revealed.</p>
+   <div class="controls"><button class="btn red" id="go">Start</button><span class="keys">Space or → to reveal and move on</span></div></div>`;
+  $("#go").onclick=()=>{startClock();card()}; }
+
+function card(){ shown=false; const [clue]=set[i];
+  sheet.innerHTML=`<div class="meta"><span class="tag">Term <b>${i+1}</b> of ${N}</span><div class="dots">${set.map((_,n)=>`<i class="${n<i?'done':n===i?'now':''}"></i>`).join("")}</div></div>
+   <p class="clue">${clue}</p>
+   <div class="answer" id="ans"><span class="wait">What's the key term?</span></div>
+   <div class="controls"><button class="btn red" id="rev">Reveal</button><button class="btn ghost" id="back" ${i?'':'disabled'}>Back</button><span class="keys">Space / → next · ← back</span></div>`;
+  $("#rev").onclick=step; $("#back").onclick=back; }
+
+function reveal(){ shown=true; const [,term,ex]=set[i];
+  $("#ans").innerHTML=`<span class="term">${term}</span><span class="ex">${ex}</span>`;
+  $("#rev").textContent= i===N-1 ? "Finish" : "Next term"; }
+
+function step(){ if(!shown) return reveal(); i++; if(i>=N) return done(); card(); }
+function back(){ if(i>0){ i--; card(); reveal(); } }
+
+function done(){ clearInterval(tick);
+  sheet.innerHTML=`<div class="meta"><span class="tag">Recap complete · ${fmt(300-secs)} taken</span></div>
+   <div class="big" style="font-size:clamp(48px,7vw,90px)">How many did you get?</div>
+   <div class="recap">${set.map(([,t,])=>`<div><b>${t}</b></div>`).join("")}</div>
+   <div class="controls"><button class="btn red" id="again">New set of 10</button></div>`;
+  $("#again").onclick=intro; }
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="BUTTON" && (e.key===" "||e.key==="Enter")) return; // let the focused button handle it
+  if(!document.getElementById("ans")){ if((e.key===" "||e.key==="ArrowRight") && $("#go")){e.preventDefault();$("#go").click()} return; }
+  if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();step()}
+  if(e.key==="ArrowLeft"){e.preventDefault();back()}
+});
+intro();
+</script>
+
+</body>
+</html>
