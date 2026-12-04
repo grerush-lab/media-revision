@@ -194,7 +194,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
-<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 5 · 4 Dec 2026</p>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 6 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -674,39 +674,68 @@ BLK.exit=(el,b)=>{const e=ST.exit;
 let resEl=null;
 BLK.results=(el,b)=>{resEl=el;drawResults()};
 function hashCode(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return ('0000'+(Math.abs(h)%65536).toString(16).toUpperCase()).slice(-4)}
+const TOPIC={terms:'key terms',dist:'distribution',time:'the campaign timeline',aud:'audiences'};
 function summary(){
   const rows=[],get=id=>ST.w[id]||{};
-  M.forEach((m,mi)=>{const label=mi===0?'Do Now':m.tag;
+  M.forEach(m=>{const topic=TOPIC[m.id]||'';
     m.blocks.forEach(b=>{const s=get(b.id);
-      if(b.t==='mcq')rows.push([(b.cp?label+' · checkpoint':label),s.first!=null?s.first+'/'+b.qs.length+(s.tries>1?' (passed on try '+s.tries+')':''):'—']);
-      if(b.t==='match')rows.push([label+' · '+b.title,s.done?Math.max(0,b.pairs.length-s.miss)+'/'+b.pairs.length:'—']);
-      if(b.t==='sort')rows.push([label+' · '+b.title,s.done?Math.max(0,b.items.length-s.miss)+'/'+b.items.length:'—']);
-      if(b.t==='order')rows.push([label+' · timeline (first try)',s.done?s.firstScore+'/'+b.items.length:'—']);
+      if(b.t==='mcq'){const n=b.qs.length;
+        if(b.id==='donow')rows.push(['Do Now quiz',s.first!=null?s.first+' out of '+n:'not done']);
+        else rows.push(['Checkpoint: '+topic,s.first==null?'not done':s.tries<=1?'✓ passed first time ('+s.first+'/'+n+')':(s.forced?'⚠ unlocked after 3 tries':'✓ passed on try '+s.tries)+' (first try '+s.first+'/'+n+')'])}
+      if(b.t==='match')rows.push(['Key terms matching',s.done?(s.miss?s.miss+' mistake'+(s.miss===1?'':'s'):'no mistakes'):'not done']);
+      if(b.t==='sort'){const lab={sort2:'Who made, distributed and showed it (sorting)',sort4:'Which audience each part hooks (sorting)',judge:'Judging the example answers'}[b.id]||b.title;
+        rows.push([lab,s.done?(s.miss?s.miss+' mistake'+(s.miss===1?'':'s'):'no mistakes'):'not done'])}
+      if(b.t==='order')rows.push(['Campaign timeline order',s.done?(s.tries<=1?'✓ right first time':'right on try '+s.tries):'not done']);
     });
-    if(m.minCases)rows.push([label+' · case files filed',m.blocks.filter(b=>b.t==='case'&&get(b.id).locked).length+' (2 needed)']);
+    if(m.minCases)rows.push(['Case files completed',m.blocks.filter(b=>b.t==='case'&&get(b.id).locked).length+' of 4']);
   });
   const f=get('finalAns');
-  rows.push(['Big answer',f.submitted?words(f.text)+' words · '+f.tracker+'/9 areas':'Not submitted']);
-  rows.push(['Self-assessed level',f.level!=null?['Level 1','Level 2','Level 3'][f.level]:'—']);
+  rows.push(['Big answer',f.submitted?words(f.text)+' words · covers '+f.tracker+' of 9 topic areas':'not submitted']);
+  rows.push(['My level (self-assessed)',f.level!=null?['Level 1','Level 2','Level 3'][f.level]:'—']);
   return rows}
+const FOCUS=[
+ 'Explain who distributed the film (Universal, and United Artists Releasing in North America) and why that gets it into cinemas in other countries.',
+ 'Name international stars (Rami Malek, Ana de Armas, Léa Seydoux) and explain whose fans around the world they bring in.',
+ 'Use the filming locations (Italy, Jamaica, Norway) as evidence of the film’s global appeal.',
+ 'Include Billie Eilish’s theme and explain how it reached younger fans worldwide through streaming.',
+ 'Use the key term synergy with a named partner such as Omega or Heineken, and explain how their adverts reach customers abroad.',
+ 'Explain convergence: how 007.com, YouTube and #NoTimeToDie link the whole campaign in one click, anywhere in the world.',
+ 'Add the Royal premiere, streamed live on YouTube, as free global publicity.',
+ 'Refer to the teaser poster or trailers and how they built hype around the world.',
+ 'Develop each point with “because…” or “this means…” to explain HOW it reaches a global audience, not just WHAT was done.'];
+function feedback(){const f=ST.w.finalAns||{};const hits=f.text?TRACK.map(t=>t[1].test(f.text)):[];
+  const missing=hits.map((h,i)=>h?-1:i).filter(i=>i>=0);
+  let focus;
+  if(!f.submitted)focus='Finish and submit your big answer.';
+  else if(missing.includes(8))focus=FOCUS[8];
+  else if(missing.length)focus=FOCUS[missing[0]];
+  else{const cps=M.filter(m=>m.blocks.some(b=>b.cp));const weak=cps.find(m=>(ST.w[m.blocks.find(b=>b.cp).id]||{}).tries>1);
+    focus=weak?'Revise '+TOPIC[weak.id]+' — you needed more than one try on that checkpoint.':'Add precise facts (dates, numbers like $774m or 29 million views) to every paragraph to push your answer to the top of Level 3.'}
+  const good=[];
+  if(f.submitted&&f.tracker>=6)good.push('your big answer covers '+f.tracker+' of the 9 topic areas');
+  const firsts=M.map(m=>m.blocks.find(b=>b.cp)).filter(Boolean).filter(b=>(ST.w[b.id]||{}).tries===1).length;
+  if(firsts)good.push('you passed '+firsts+' of 4 checkpoints first time');
+  if(hits[8])good.push('you explained your points, not just listed them');
+  return {wwg:good.length?good.join('; ').replace(/^./,c=>c.toUpperCase())+'.':'You completed the mission — well done for getting to the end.',focus}}
 function findB(id){for(const m of M)for(const b of m.blocks)if(b.id===id)return b}
 function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},rows=summary();
   const mins=ST.start?Math.round(((f.submittedAt||Date.now())-ST.start)/60000):0;
   const code='NTTD-'+hashCode(ST.name+'|'+ST.cls+'|'+t.got+'|'+(f.text||''));
-  const pct=t.out?Math.round(t.got/t.out*100):0;
+  const pct=t.out?Math.round(t.got/t.out*100):0;const fb=feedback();
   const cases=['caseA','caseB','caseC','caseD'].map((id,i)=>{const s=ST.w[id]||{};return s.locked?`<h4>Case file ${'ABCD'[i]}</h4><div class="locked">${esc(s.text)}</div>`:''}).join('');
   resEl.innerHTML=`<div class="rcard" id="rcard">
    <div class="rhead"><div><h2>🎬 Mission: Global Bond — complete</h2><div style="color:var(--muted);font-size:.9rem">${esc(ST.name)} · ${esc(ST.cls)} · ${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${mins} min</div></div>
-   <div style="text-align:right"><div class="code">${code}</div><div style="color:var(--muted);font-size:.75rem;margin-top:4px">completion code</div></div></div>
-   <div class="stats"><div class="stat"><div class="big">${t.got}/${t.out}</div><div class="lbl">first-try stars (${pct}%)</div></div><div class="stat"><div class="big">${words(f.text)}</div><div class="lbl">words in big answer</div></div><div class="stat"><div class="big">${f.tracker||0}/9</div><div class="lbl">areas covered</div></div><div class="stat"><div class="big">${ST.exit.conf||'–'}/5</div><div class="lbl">confidence</div></div></div>
+   <div style="text-align:right"><div class="code">${code}</div><div style="color:var(--muted);font-size:.75rem;margin-top:4px">code for your teacher</div></div></div>
+   <div class="stats"><div class="stat"><div class="big">${pct}%</div><div class="lbl">right first time (${t.got} of ${t.out})</div></div><div class="stat"><div class="big">${words(f.text)}</div><div class="lbl">words in my big answer</div></div><div class="stat"><div class="big">${f.tracker||0} of 9</div><div class="lbl">topic areas in my answer</div></div><div class="stat"><div class="big">${ST.exit.conf||'–'} of 5</div><div class="lbl">how confident I feel</div></div></div>
+   <div class="card" style="background:var(--panel2);margin:12px 0"><p><b style="color:#a5eebc">✅ What went well:</b> ${esc(fb.wwg)}</p><p><b style="color:var(--amber)">🎯 Focus:</b> ${esc(fb.focus)}</p></div>
    <table class="rtable">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
    <div class="ans"><h4>Big question: ${BIGQ}</h4><div class="locked">${esc(f.text||'(not submitted)')}</div>
-   ${f.improve?`<h4>What I would improve</h4><div class="locked">${esc(f.improve)}</div>`:''}
+   ${f.improve?`<h4>What I would improve (after seeing the example)</h4><div class="locked">${esc(f.improve)}</div>`:''}
    ${ST.exit.unsure?`<h4>Still unsure about</h4><div class="locked">${esc(ST.exit.unsure)}</div>`:''}
    ${cases}</div></div>
    <div class="btnrow"><button class="btn" id="cpy">📋 Copy for Google Classroom</button><button class="btn ghost" id="prt">🖨 Print / save as PDF</button><button class="btn ghost" id="dl">⬇ Download my work</button><button class="btn ghost" id="rst">Start fresh (next student)</button></div>
    <p class="wc noprint" style="margin-top:10px">Post on Google Classroom: take a screenshot of this card (Windows: <b>Windows + Shift + S</b>), or press <b>Copy</b> and paste into your private comment or a doc.</p>`;
-  const text=()=>{let s=`MISSION: GLOBAL BOND — No Time to Die marketing lesson\n${ST.name} · ${ST.cls} · ${new Date().toLocaleString('en-GB')} · ${mins} min · Code ${code}\n\nFirst-try stars: ${t.got}/${t.out} (${pct}%) · Confidence: ${ST.exit.conf||'-'}/5\n`;
+  const text=()=>{let s=`MISSION: GLOBAL BOND — No Time to Die marketing lesson\n${ST.name} · ${ST.cls} · ${new Date().toLocaleString('en-GB')} · ${mins} min · Code ${code}\n\nRight first time: ${pct}% (${t.got} of ${t.out}) · Confidence: ${ST.exit.conf||'-'} of 5\nWhat went well: ${fb.wwg}\nFocus: ${fb.focus}\n\n`;
     rows.forEach(r=>s+=`- ${r[0]}: ${r[1]}\n`);
     s+=`\nBIG QUESTION: ${BIGQ}\n\n${f.text||'(not submitted)'}\n`;
     if(f.improve)s+=`\nWhat I would improve: ${f.improve}\n`;
