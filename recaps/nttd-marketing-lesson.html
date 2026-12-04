@@ -194,6 +194,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 3 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -422,7 +423,7 @@ function render(){const m=M[ST.cur];const main=$('#main');
   if(m.id!=='results'){const nb=document.createElement('div');nb.className='nextbar';main.appendChild(nb);renderNext(nb)}
   renderTrack();updateHeader();clock()}
 function renderNext(nb){const i=ST.cur,ok=missionDone(i);
-  nb.innerHTML=`<span class="need">${ok?'✅ Mission complete — on you go.':(ST.cur===0?'Enter your name and class and finish the Do Now to start.':(M[ST.cur].minCases?'File any two case files to unlock the final mission.':'Finish every activity and pass the checkpoint to unlock the next mission.'))}</span><button class="btn" ${ok?'':'disabled'}>${i===M.length-2?'Go to my results card →':'Next mission →'}</button>`;
+  nb.innerHTML=`<span class="need">${ok?'✅ Mission complete — on you go.':(ST.cur===0?'Enter your name and class and finish the Do Now to start.':(M[ST.cur].minCases?(()=>{const m=M[ST.cur],n=m.blocks.filter(b=>b.t==='case'&&blockDone(b)).length;return n+' of 2 case files complete. Each one needs the question answered AND your answer filed.'})():'Finish every activity and pass the checkpoint to unlock the next mission.'))}</span><button class="btn" ${ok?'':'disabled'}>${i===M.length-2?'Go to my results card →':'Next mission →'}</button>`;
   nb.querySelector('button').onclick=()=>{if(!missionDone(i))return;ST.max=Math.max(ST.max,i+1);go(i+1)}}
 function refreshNext(){const nb=document.querySelector('.nextbar');if(nb)renderNext(nb);
   if(missionDone(ST.cur))ST.max=Math.max(ST.max,ST.cur+1);save();renderTrack();updateHeader()}
@@ -533,7 +534,7 @@ BLK.order=(el,b)=>{const s=W(b.id);if(!s.po)s.po=shuf(b.items.map((_,i)=>i));s.s
 /* CASE FILE: image + mcq + short write */
 BLK.case=(el,b)=>{const s=W(b.id);if(!s.order)s.order=shuf(b.q.o.map((_,k)=>k));
   const draw=()=>{const done=s.locked&&s.qDone;
-    let h=`<div class="w${done?' complete':''}"><div class="wt"><h3>📁 ${b.label}</h3><span class="badge">${done?'✓ Filed':'To do'}</span></div>
+    let h=`<div class="w${done?' complete':''}"><div class="wt"><h3>📁 ${b.label}</h3><span class="badge" style="${done?'':(s.locked||s.qDone?'color:#ffc4a8;border-color:var(--red)':'')}">${done?'✓ Filed':(s.locked&&!s.qDone?'Still need: answer the question':(!s.locked&&s.qDone?'Still need: write & file your answer':'Not started'))}</span></div>
     <div class="split"><div><img src="${IMG[b.img]}" alt="${esc(b.label)}" style="border-radius:8px"></div><div>
     <p style="font-size:.92rem;color:var(--muted);margin-bottom:10px">${b.info}</p>
     <div class="qt" style="font-weight:600;margin-bottom:8px">${b.q.q}</div><div class="opts">`;
