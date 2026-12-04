@@ -194,7 +194,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
-<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 6 · 4 Dec 2026</p>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 8 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -368,7 +368,7 @@ const M=[
 
 /* 8 — RESULTS */
 {id:'results',short:'Results',title:'Your results card',tag:'Finish',mins:1,
- walt:'Fill in the exit ticket, then <b>screenshot your results card and post it on Google Classroom</b> (or use Copy and paste it in).',
+ walt:'<b>Last step: hand in your evidence.</b> Do the exit ticket, then follow the 3 steps in the green box.',
  blocks:[{t:'exit'},{t:'results'}]}
 ];
 
@@ -452,7 +452,7 @@ function renderTrack(){const t=$('#track');t.innerHTML='';
 function go(i){ST.cur=i;save();render();window.scrollTo({top:0,behavior:'smooth'})}
 
 function render(){const m=M[ST.cur];const main=$('#main');
-  main.innerHTML=`<div class="mhead"><div class="tag">${m.tag}</div><h2>${m.title}</h2><div class="time">Suggested time: about ${m.mins} minutes</div></div><div class="walt">${m.walt}</div>`;
+  main.innerHTML=`<div class="mhead"><div class="tag">${m.tag}</div><h2>${m.title}</h2><div class="time">Suggested time: about ${m.mins} minute${m.mins===1?'':'s'}</div></div><div class="walt">${m.walt}</div>`;
   m.blocks.forEach(b=>{const el=document.createElement('div');main.appendChild(el);BLK[b.t](el,b)});
   if(m.id!=='results'){const nb=document.createElement('div');nb.className='nextbar';main.appendChild(nb);renderNext(nb)}
   renderTrack();updateHeader();clock()}
@@ -723,7 +723,17 @@ function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},row
   const code='NTTD-'+hashCode(ST.name+'|'+ST.cls+'|'+t.got+'|'+(f.text||''));
   const pct=t.out?Math.round(t.got/t.out*100):0;const fb=feedback();
   const cases=['caseA','caseB','caseC','caseD'].map((id,i)=>{const s=ST.w[id]||{};return s.locked?`<h4>Case file ${'ABCD'[i]}</h4><div class="locked">${esc(s.text)}</div>`:''}).join('');
-  resEl.innerHTML=`<div class="rcard" id="rcard">
+  const ready=ST.exit.conf>0;
+  resEl.innerHTML=`<div class="w complete noprint" style="border-left-color:var(--green)"><div class="wt"><h3 style="color:#a5eebc">📤 How to hand in your evidence</h3></div>
+   ${ready?'':'<div class="fb no" style="margin-bottom:10px">First choose your confidence rating in the exit ticket above.</div>'}
+   <ol style="padding-left:20px;line-height:1.9">
+    <li><b>Press the big Copy button.</b> It copies your whole results card: scores, Focus and all your written answers.<br>
+     <button class="btn" id="cpy" style="margin:6px 0;font-size:1.05rem;padding:12px 22px" ${ready?'':'disabled'}>📋 Copy my results</button> <span class="wc" id="cpyDone"></span></li>
+    <li><b>Open Google Classroom</b> in a new tab and find the assignment your teacher set for this lesson.</li>
+    <li>Click <b>Add private comment</b>, press <b>Ctrl + V</b> to paste, then click <b>Post</b>. Check it’s there — that’s your evidence.</li>
+   </ol>
+</div>
+   <div class="rcard" id="rcard">
    <div class="rhead"><div><h2>🎬 Mission: Global Bond — complete</h2><div style="color:var(--muted);font-size:.9rem">${esc(ST.name)} · ${esc(ST.cls)} · ${new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${mins} min</div></div>
    <div style="text-align:right"><div class="code">${code}</div><div style="color:var(--muted);font-size:.75rem;margin-top:4px">code for your teacher</div></div></div>
    <div class="stats"><div class="stat"><div class="big">${pct}%</div><div class="lbl">right first time (${t.got} of ${t.out})</div></div><div class="stat"><div class="big">${words(f.text)}</div><div class="lbl">words in my big answer</div></div><div class="stat"><div class="big">${f.tracker||0} of 9</div><div class="lbl">topic areas in my answer</div></div><div class="stat"><div class="big">${ST.exit.conf||'–'} of 5</div><div class="lbl">how confident I feel</div></div></div>
@@ -733,8 +743,7 @@ function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},row
    ${f.improve?`<h4>What I would improve (after seeing the example)</h4><div class="locked">${esc(f.improve)}</div>`:''}
    ${ST.exit.unsure?`<h4>Still unsure about</h4><div class="locked">${esc(ST.exit.unsure)}</div>`:''}
    ${cases}</div></div>
-   <div class="btnrow"><button class="btn" id="cpy">📋 Copy for Google Classroom</button><button class="btn ghost" id="prt">🖨 Print / save as PDF</button><button class="btn ghost" id="dl">⬇ Download my work</button><button class="btn ghost" id="rst">Start fresh (next student)</button></div>
-   <p class="wc noprint" style="margin-top:10px">Post on Google Classroom: take a screenshot of this card (Windows: <b>Windows + Shift + S</b>), or press <b>Copy</b> and paste into your private comment or a doc.</p>`;
+   <div class="btnrow noprint" style="margin-top:18px"><button class="btn ghost" id="rst">Start fresh (next student)</button><span class="wc">Only press this after you’ve handed in.</span></div>`;
   const text=()=>{let s=`MISSION: GLOBAL BOND — No Time to Die marketing lesson\n${ST.name} · ${ST.cls} · ${new Date().toLocaleString('en-GB')} · ${mins} min · Code ${code}\n\nRight first time: ${pct}% (${t.got} of ${t.out}) · Confidence: ${ST.exit.conf||'-'} of 5\nWhat went well: ${fb.wwg}\nFocus: ${fb.focus}\n\n`;
     rows.forEach(r=>s+=`- ${r[0]}: ${r[1]}\n`);
     s+=`\nBIG QUESTION: ${BIGQ}\n\n${f.text||'(not submitted)'}\n`;
@@ -743,9 +752,9 @@ function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},row
     ['caseA','caseB','caseC','caseD'].forEach((id,i)=>{const c=ST.w[id]||{};if(c.text)s+=`\nCase file ${'ABCD'[i]}: ${c.text}\n`});
     return s};
   resEl.querySelector('#cpy').onclick=()=>{const tx=text();
-    (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('Copied — now paste it into Google Classroom')).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){alert(tx)}ta.remove()})};
-  resEl.querySelector('#prt').onclick=()=>window.print();
-  resEl.querySelector('#dl').onclick=()=>{const blob=new Blob([text()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{toast('Copied! Now paste it into Google Classroom');const d=resEl.querySelector('#cpyDone');if(d)d.innerHTML='<b style="color:#a5eebc">✓ Copied — go to step 2</b>'}).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){alert(tx)}ta.remove()})};
+  const _p=resEl.querySelector('#prt');if(_p)_p.onclick=()=>window.print();
+  const _d=resEl.querySelector('#dl');if(_d)_d.onclick=()=>{const blob=new Blob([text()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download=('NTTD marketing - '+ST.name).replace(/[^\w\s.-]/g,'')+'.txt';document.body.appendChild(a);a.click();a.remove()};
   resEl.querySelector('#rst').onclick=resetAll}
 
