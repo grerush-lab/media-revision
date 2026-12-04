@@ -194,7 +194,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
-<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 3 · 4 Dec 2026</p>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 4 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -355,11 +355,12 @@ const M=[
 {id:'final',short:'Answer',title:'Write the big answer',tag:'Mission 6',mins:12,
  walt:'<b>Goal:</b> write an exam answer to the big question using everything from today. This is your main proof of learning.',
  blocks:[
-  {t:'sort',id:'judge',title:'Warm-up: judge the answers',how:'Three students answered the same question. Tap each paragraph, then tap the level you think it would get.',bins:['Level 1 <small>basic</small>','Level 2 <small>some explanation</small>','Level 3 <small>detailed &amp; developed</small>'],items:[
-   ['“No Time to Die had loads of adverts and posters so lots of people saw it. It was a big film and it was on social media.”',0,'Level 1 — no specific examples, no key terms, and it doesn’t explain HOW it reaches a global audience.'],
-   ['“No Time to Die used promotional partners like Omega and Heineken. This helped it reach more people because those brands have their own adverts.”',1,'Level 2 — a real example and some explanation, but it never says WHY that reaches a GLOBAL audience.'],
-   ['“No Time to Die reached a global audience through synergy with partners such as Omega, Heineken and adidas. Because these are global brands sold in many countries, each partner’s advert carried the film to its own customers worldwide — Omega’s YouTube advert alone had around 29 million views in four weeks. Partners also helped fund the campaign, so it could reach far more countries.”',2,'Level 3 — key term, several precise examples, and a fully developed explanation linked to a global audience.']
+  {t:'sort',id:'judge',title:'Warm-up: judge the answers',how:'Three students answered the same question in paragraphs of about the same length. Read each one carefully — length won’t help you here. Tap a paragraph, then tap the level you think it deserves.',bins:['Level 1 <small>basic, general</small>','Level 2 <small>examples, some explanation</small>','Level 3 <small>precise, developed, global</small>'],items:[
+   ['“No Time to Die had a really big marketing campaign, with lots of posters, trailers and adverts everywhere. It was all over social media and TV, and lots of famous actors were in it. There was also a theme song by a famous singer. Because there was so much marketing, loads of people all over the world went to see it at the cinema.”',0,'Level 1 — it sounds confident, but every point is general (“lots of posters”, “a famous singer”). No named examples, no key terms, and “all over the world” is claimed, not explained.'],
+   ['“No Time to Die used promotional partners such as Omega, Heineken and Aston Martin. These companies made their own adverts featuring Daniel Craig and the 007 logo. This is synergy, because both the brands and the film benefit. It meant many more people saw adverts for the film, as they appeared on TV and YouTube as well as on cinema posters.”',1,'Level 2 — named partners and the term synergy, with some explanation. But it explains reaching MORE people, not a GLOBAL audience: nothing about other countries.'],
+   ['“Synergy with global brands carried the campaign worldwide. Omega and Heineken sell in many countries, so their adverts took No Time to Die to their own customers abroad — Omega’s YouTube spot alone reached around 29 million views. Because partners help pay for these adverts, Universal could market the film in far more countries than its own budget allowed.”',2,'Level 3 — key term, precise evidence (29 million views), and each point is developed to explain HOW the film reaches audiences in other countries, including who pays for it.']
   ]},
+
   {t:'final',id:'finalAns'},
   {t:'write',id:'stretch',optional:true,title:'Stretch (if you finish early)',prompt:'Amazon now owns MGM and Bond streams on Prime Video. How might this change the way the NEXT Bond film is distributed to a global audience?',min:15,
    model:'Amazon could release the next film in cinemas worldwide and then move it to Prime Video quickly, reaching audiences in countries with fewer cinemas. It could use Prime’s viewing data to target marketing, promote it on its homepage (synergy within one conglomerate), and sell merchandise directly on Amazon. Some fans may worry about the cinema experience being reduced.'}
