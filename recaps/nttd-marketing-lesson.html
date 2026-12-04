@@ -194,7 +194,7 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
-<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 4 · 4 Dec 2026</p>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 5 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -382,6 +382,39 @@ const W=id=>ST.w[id]||(ST.w[id]={});
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const words=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
+const INIT=new Set('bl br ch cl cr dr dw fl fr gh gl gn gr kn kl ph pl pr ps qu rh sc sh sk sl sm sn sp st sw sq th tr tw wh wr sch spr str scr spl squ thr shr chr phr'.split(' '));
+const FIN=new Set('ct ft ld lf lk lm lp lt mb mp nd ng nk nt pt rb rd rf rg rk rl rm rn rp rt sk sp st xt ch sh th gh ph ck ll ss ff zz tt nn mm ns ts ds ks ps rs ls ms gs bs ws wn wl wd wk nch rch tch lch rth nth ght mn gn cs fs hs vs dd gg rr tz lz nz hn hm sm cht wt lb lth rst rld rch ths nts lts cts pts sts rds nds ngs rks nks fts mps lds lms'.split(' '));
+const KEYS=['asdf','sdfg','dfgh','fghj','ghjk','hjkl','qwer','wert','erty','rtyu','tyui','yuio','uiop','zxcv','xcvb','cvbn','vbnm','jkl;','jkl','lkj','fdsa','poiu','mnb'];
+function fakeWord(raw){
+  let w=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^[^A-Za-z0-9#$£]+|[^A-Za-z0-9%]+$/g,'');
+  if(!w)return false;
+  if(/\d/.test(w)||/^[#$£]/.test(w))return false;              // numbers, prices, hashtags
+  if(/^[A-Z]{2,6}s?$/.test(w))return false;                       // acronyms: BBFC, NTTD, MGM, UK
+  if(/[a-z][A-Z]|^[A-Z]{2,}[a-z]/.test(w)&&!/[^A-Za-z’'.-]/.test(w))return false; // YouTube, TikTok
+  if(/[^A-Za-z’'.\-]/.test(w))return true;                        // fa;ioj, as;ifj
+  const l=w.toLowerCase().replace(/[’'.]/g,'');
+  for(const part of l.split('-')){if(!part)continue;
+    if(part.length===1||/^(vs|mr|mrs|dr|st|tv|pc|ps|hmm|mph|bbc|pls|thx|ok)$/.test(part))continue;
+    if(!/[aeiouy]/.test(part))return true;
+    if(/(.)\1\1/.test(part))return true;
+    if(/[^aeiouy]{6,}/.test(part))return true;
+    if(/j$/.test(part)||/[^aeioubdnj]j/.test(part)||/j[^aeiouy]/.test(part))return true;
+    if(/q(?!u)/.test(part)&&!/^(iraq|qatar|faq)$/.test(part))return true;
+    if(KEYS.some(k=>part.includes(k)))return true;
+    if(/(fh|hf|fk|kf|fg|gf|fv|vf|fz|zf|fq|qf|gk|kg|gz|zg|kz|zk|pv|vp|vb|bv|vg|gv|xj|zx|xz|cv|vc|bz|zb|dz|zd|pz|zp|wf|fw|wq|qw|vw|wv|hk|kh)/.test(part)&&!/(halfway|knowhow|mouthful|backhand|bookshelf|kh(a|o|u))/.test(part))return true;
+    const m=part.match(/^[^aeiouy]+/);if(m&&m[0].length>=2&&!INIT.has(m[0]))return true;
+    const e=part.match(/[^aeiouy]+$/);if(e&&e[0].length>=2&&!FIN.has(e[0])&&!FIN.has(e[0].slice(-2))&&!FIN.has(e[0].slice(-3)))return true;
+  }
+  return false}
+function check(t){const ws=String(t||'').trim().split(/\s+/).filter(Boolean);const bad=ws.filter(fakeWord);return {total:ws.length,real:ws.length-bad.length,bad}}
+
+/* gate: enough real words and not too much keyboard-mash */
+function gate(text,min){const r=check(text);const tooMany=r.bad.length>2&&r.bad.length>r.total*0.15;
+  const ok=r.real>=min&&!tooMany;
+  let label=r.real+' word'+(r.real===1?'':'s')+' · need '+min;
+  if(r.bad.length)label+=' · ⚠ '+(tooMany?'these don’t look like real words — fix them to continue: ':'check: ')+r.bad.slice(0,5).map(esc).join(', ')+(r.bad.length>5?'…':'');
+  return {ok,label,warn:r.bad.length>0,real:r.real}}
+
 const $=s=>document.querySelector(s);
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
 
@@ -544,15 +577,15 @@ BLK.case=(el,b)=>{const s=W(b.id);if(!s.order)s.order=shuf(b.q.o.map((_,k)=>k));
     h+='</div>';
     if(s.qDone)h+=`<div class="fb ok">✓ ${b.q.f}</div>`;else if((s.wrong||[]).length)h+=`<div class="fb no">✗ Try another option.</div>`;
     h+=`<div style="margin-top:14px"><div class="qt" style="font-weight:600;margin-bottom:6px">✍️ In your own words: how does this help No Time to Die reach a <u>global</u> audience?</div>`;
-    if(!s.locked)h+=`<textarea rows="3" placeholder="At least 15 words…">${esc(s.text||'')}</textarea><div class="wc">${words(s.text)} words · need 15</div><div class="btnrow"><button class="btn lock" ${words(s.text)>=15?'':'disabled'}>File my answer</button></div>`;
+    if(!s.locked)h+=`<textarea rows="3" placeholder="At least 15 words…">${esc(s.text||'')}</textarea><div class="wc">${gate(s.text,15).label}</div><div class="btnrow"><button class="btn lock" ${gate(s.text,15).ok?'':'disabled'}>File my answer</button></div>`;
     else h+=`<div class="locked">${esc(s.text)}</div><div class="model"><b class="h">Compare with an example answer:</b>${b.model}</div>`;
     h+='</div></div></div></div>';el.innerHTML=h;
     el.querySelectorAll('.opts button').forEach(bt=>bt.onclick=()=>{const k=+bt.dataset.k;
       if(k===b.q.a){s.qDone=true;if(!(s.wrong||[]).length)s.qFirst=true}else{s.wrong=(s.wrong||[]).concat(k)}
       save();draw();refreshNext()});
     const ta=el.querySelector('textarea');if(ta)ta.oninput=()=>{s.text=ta.value;save();
-      const n=words(ta.value);el.querySelector('.wc').textContent=n+' words · need 15';el.querySelector('.lock').disabled=n<15};
-    const lk=el.querySelector('.lock');if(lk)lk.onclick=()=>{if(words(s.text)<15)return;s.locked=true;save();draw();refreshNext()}};
+      const gt=gate(ta.value,15);el.querySelector('.wc').innerHTML=gt.label;el.querySelector('.lock').disabled=!gt.ok};
+    const lk=el.querySelector('.lock');if(lk)lk.onclick=()=>{if(!gate(s.text,15).ok)return;s.locked=true;save();draw();refreshNext()}};
   draw()};
 
 /* generic optional write */
@@ -590,9 +623,9 @@ BLK.final=(el,b)=>{const s=W(b.id);s.text=s.text||'';s.checks=s.checks||[];
     <p class="how">Aim for <b>3 developed paragraphs</b>. Each one: make a point → give a <b>specific NTTD example</b> → <b>explain</b> why it helps reach a <b>global</b> audience. Use key terms. The tracker lights up as you cover each area — aim for 5 or more.</p>`;
     if(!s.done){h+=`<div class="starters"><span class="wc" style="margin-right:4px">Sentence starters:</span>${STARTERS.map((t,i)=>`<button data-s="${i}">${t}</button>`).join('')}</div>
       <textarea id="fa" rows="14" placeholder="Write your answer here…">${esc(s.text)}</textarea>
-      <div class="wc" id="fwc">${n} words · aim for ${MIN}+</div>
+      <div class="wc" id="fwc">${gate(s.text,MIN).label}</div>
       <div class="tracker" id="trk">${TRACK.map((t,i)=>`<div class="${hits[i]?'hit':''}">${hits[i]?'✓':'○'} ${t[0]}</div>`).join('')}</div>
-      <div class="btnrow"><button class="btn" id="sub" ${n>=MIN?'':'disabled'}>Submit my answer</button><span class="wc" id="subNote">${n>=MIN?'Read it through once before you submit — you can’t edit it afterwards.':'The submit button unlocks at '+MIN+' words.'}</span></div>`}
+      <div class="btnrow"><button class="btn" id="sub" ${gate(s.text,MIN).ok?'':'disabled'}>Submit my answer</button><span class="wc" id="subNote">${gate(s.text,MIN).ok?'Read it through once before you submit — you can’t edit it afterwards.':'The submit button unlocks at '+MIN+' real words.'}</span></div>`}
     else{h+=`<div class="locked">${esc(s.text)}</div>
       <div class="tracker">${TRACK.map((t,i)=>`<div class="${hits[i]?'hit':''}">${hits[i]?'✓':'○'} ${t[0]}</div>`).join('')}</div>
       <details class="model" open><summary style="cursor:pointer;font-weight:700;color:#a5eebc">Example Level 3 answer — compare yours</summary><div style="margin-top:8px">${MODEL}</div></details>
@@ -606,14 +639,14 @@ BLK.final=(el,b)=>{const s=W(b.id);s.text=s.text||'';s.checks=s.checks||[];
     h+='</div>';el.innerHTML=h;
     const fa=el.querySelector('#fa');
     if(fa){fa.oninput=()=>{s.text=fa.value;save();const n2=words(fa.value);
-        el.querySelector('#fwc').textContent=n2+' words · aim for '+MIN+'+';
+        const gt=gate(fa.value,MIN);el.querySelector('#fwc').innerHTML=gt.label;
         el.querySelector('#trk').innerHTML=TRACK.map(t=>{const hh=t[1].test(fa.value);return `<div class="${hh?'hit':''}">${hh?'✓':'○'} ${t[0]}</div>`}).join('');
-        el.querySelector('#sub').disabled=n2<MIN;
-        el.querySelector('#subNote').textContent=n2>=MIN?'Read it through once before you submit — you can’t edit it afterwards.':'The submit button unlocks at '+MIN+' words.'};
+        el.querySelector('#sub').disabled=!gt.ok;
+        el.querySelector('#subNote').textContent=gt.ok?'Read it through once before you submit — you can’t edit it afterwards.':'The submit button unlocks at '+MIN+' real words.'};
       el.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const t=STARTERS[+x.dataset.s];
         const add=(fa.value&&!/\s$/.test(fa.value)?(/[.!?]$/.test(fa.value.trim())?'\n\n':' '):'')+t+' ';
         fa.value+=add;fa.focus();fa.selectionStart=fa.selectionEnd=fa.value.length;fa.oninput()});
-      el.querySelector('#sub').onclick=()=>{if(words(s.text)<MIN)return;
+      el.querySelector('#sub').onclick=()=>{if(!gate(s.text,MIN).ok)return;
         if(!confirm('Submit your answer? You won’t be able to change it after this.'))return;
         s.submitted=true;s.done=true;s.submittedAt=Date.now();s.tracker=TRACK.map(t=>t[1].test(s.text)).filter(Boolean).length;
         save();draw();fin()}}
