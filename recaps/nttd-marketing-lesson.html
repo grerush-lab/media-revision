@@ -189,12 +189,13 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--amber);border-co
     <span class="pill who" id="whoPill"></span>
     <span class="pill" id="clockPill" title="Time since you started">⏱ 0:00</span>
     <span class="pill" id="scorePill">★ 0</span>
+    <button class="pill" id="copyPill" style="cursor:pointer;display:none" title="Copy everything you've done so far to paste into Google Classroom">📋 Copy my work</button>
   </div>
 </header>
 <div class="progress"><div class="track" id="track"></div></div>
 <main id="main" aria-live="polite"></main>
 <div class="toast" id="toast"></div>
-<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 8 · 4 Dec 2026</p>
+<p class="noprint" style="text-align:center;color:var(--muted);font-size:.72rem;padding:0 0 24px">Version 9 · 4 Dec 2026</p>
 
 <script>
 const IMG={
@@ -210,18 +211,17 @@ const BIGQ="Explain how No Time to Die is able to reach a large, global audience
 const M=[
 /* 0 — BRIEFING */
 {id:'brief',short:'Brief',title:'Mission briefing',tag:'Start here',mins:3,
- walt:'Work through six missions on your own. Each one ends in a <b>checkpoint</b> you must pass to unlock the next. At the end you’ll answer the big exam question and get a <b>results card</b> to post on Google Classroom.',
+ walt:'Work through five missions on your own. Each one ends in a <b>checkpoint</b> you must pass to unlock the next. At the end you’ll answer the big exam question and get a <b>results card</b> to post on Google Classroom.',
  blocks:[
   {t:'html',h:()=>`<div class="hero"><div class="bg"></div><div class="in"><img src="${IMG.main}" alt="No Time to Die main poster"><div><div style="color:var(--red);font-weight:700;letter-spacing:2px;font-size:.8rem">GCSE MEDIA · COMPONENT 1 · SECTION B · INDUSTRY</div><h1>No Time to Die:<br><span>going global</span></h1><div class="bq"><b>The big question:</b> How do the marketing and distribution of <i>No Time to Die</i> help it reach a global audience?</div></div></div></div>`},
   {t:'identity'},
   {t:'html',h:()=>`<div class="card"><h3>Your missions today</h3><ol class="plan">
    <li>🎯 Do Now: what do you remember?<span class="mins">3 min</span></li>
    <li>1 · The key terms<span class="mins">4 min</span></li>
-   <li>2 · Who got Bond to the world?<span class="mins">5 min</span></li>
-   <li>3 · The campaign timeline<span class="mins">4 min</span></li>
-   <li>4 · One brand, many audiences<span class="mins">5 min</span></li>
-   <li>5 · Case files (pick 2)<span class="mins">6 min</span></li>
-   <li>6 · Write the big answer<span class="mins">12 min</span></li>
+   <li>2 · Who got Bond to the world — and when?<span class="mins">6 min</span></li>
+   <li>3 · One brand, many audiences<span class="mins">5 min</span></li>
+   <li>4 · Case file (pick 1)<span class="mins">4 min</span></li>
+   <li>5 · Write the big answer<span class="mins">11 min</span></li>
    <li>🏁 Results card → Google Classroom<span class="mins">1 min</span></li></ol>
    <p style="margin-top:10px;color:var(--muted);font-size:.88rem">Keep an eye on the ⏱ clock at the top. Your work saves on this computer as you go, so if the page closes, just reopen it.</p></div>`},
   {t:'mcq',id:'donow',title:'Do Now — what do you remember?',pass:0,how:'Four questions from our earlier Bond lessons. No pressure: this just shows what you already know. Answer them all, then check.',qs:[
@@ -259,8 +259,8 @@ const M=[
  ]},
 
 /* 2 — DISTRIBUTION */
-{id:'dist',short:'Distrib.',title:'Who got Bond to the world?',tag:'Mission 2',mins:5,
- walt:'<b>Goal:</b> explain who made, distributed and showed the film — and why a global distributor was essential.',
+{id:'dist',short:'Distrib.',title:'Who got Bond to the world — and when?',tag:'Mission 2',mins:6,
+ walt:'<b>Goal:</b> explain who made, distributed and showed the film, why a global distributor was essential, and how the campaign built hype over two years.',
  blocks:[
   {t:'html',h:()=>`<div class="card"><h3>The chain: production → distribution → exhibition</h3>
    <div class="logos"><img src="${IMG.eon}" alt="EON Productions"><img src="${IMG.mgm}" alt="MGM"><img src="${IMG.universal}" alt="Universal"><img src="${IMG.uar}" alt="United Artists Releasing"></div>
@@ -269,7 +269,15 @@ const M=[
    <li>Universal is part of <b>NBCUniversal</b>, owned by the media conglomerate <b>Comcast</b> — it has offices, cinema deals and marketing teams all over the world. EON alone doesn’t.</li>
    <li><b>Exhibition:</b> cinemas worldwide, including premium <b>IMAX</b> screens; later home release and streaming.</li></ul>
    <div class="stats"><div class="stat"><div class="big">30 Sep 2021</div><div class="lbl">UK release</div></div><div class="stat"><div class="big">8 Oct 2021</div><div class="lbl">US release</div></div><div class="stat"><div class="big">3×</div><div class="lbl">delayed — first major film moved by Covid</div></div><div class="stat"><div class="big">$774m+</div><div class="lbl">worldwide box office</div></div></div>
-   <div class="callout"><b>Releasing in many countries close together</b> keeps the worldwide social media buzz going at the same moment, and cuts the chance of piracy and spoilers spreading before audiences in other countries can see it.</div></div>`},
+   <div class="callout"><b>Releasing in many countries close together</b> keeps the worldwide social media buzz going at the same moment, and cuts the chance of piracy and spoilers spreading before audiences in other countries can see it.</div></div>
+   <div class="split" style="margin-bottom:18px"><div><img src="${IMG.teaser}" alt="No Time to Die teaser poster" style="border-radius:8px;max-width:180px;margin:auto"><div class="imgcap">Teaser poster — James Bond Day 2019</div></div>
+   <div class="card" style="margin:0"><h3>A campaign that lasted two years</h3><ol class="plan">
+    <li>Teaser poster released worldwide on James Bond Day<span class="mins">5 Oct 2019</span></li>
+    <li>Billie Eilish releases the theme song<span class="mins">13 Feb 2020</span></li>
+    <li>Release postponed — the first major film delayed by Covid<span class="mins">Mar 2020</span></li>
+    <li>Royal World Premiere, streamed live on YouTube<span class="mins">28 Sep 2021</span></li>
+    <li>UK cinema release<span class="mins">30 Sep 2021</span></li></ol>
+   <p style="margin-top:8px;font-size:.9rem">The campaign had to keep the world interested for 18 months of delays — Heineken’s “Worth the Wait” advert with Daniel Craig even joked about it.</p></div></div>`},
   {t:'sort',id:'sort2',title:'Sort the industry chain',how:'Tap a card, then tap the stage it belongs to. Wrong answers bounce back with a hint.',bins:['Production <small>making the film</small>','Distribution <small>getting it out &amp; marketing it</small>','Exhibition <small>where audiences watch it</small>'],items:[
    ['EON developing the script and casting the stars',0,'Developing and casting happen before and during the making of the film.'],
    ['Filming car stunts in Matera, Italy',0,'Shooting is production.'],
@@ -279,34 +287,14 @@ const M=[
    ['Streaming on Prime Video after Amazon bought MGM',2,'Streaming is how audiences watch it at home — exhibition.']
   ]},
   {t:'mcq',id:'cp2',cp:true,title:'Checkpoint 2',pass:2,how:'Score 2 out of 3 to unlock Mission 3.',qs:[
-   {q:'Why did EON need Universal to distribute the film?',o:['Universal has worldwide cinema deals and a huge marketing budget','EON wanted Universal to rewrite and reshoot the action scenes','EON is legally banned from showing its own films in British cinemas','Universal owns the James Bond character and all of Ian Fleming’s novels'],a:0,f:'A production company makes the film; a global distributor gets it into cinemas around the world.'},
-   {q:'Releasing in the UK on 30 Sep and the US on 8 Oct helps because…',o:['It keeps global buzz together and limits piracy and spoilers','It gives American cinemas an extra week to build their IMAX screens','It lets the BBFC check the film again before it reaches US audiences','It means critics in each country must all review it on the same day'],a:0,f:'A tight release window across countries protects the box office.'},
-   {q:'Amazon bought MGM in 2022. What does that mean for Bond’s distribution?',o:['Bond films can stream on Prime Video around the world','Bond films can now only be watched on Prime Video, never in cinemas','Amazon now produces Bond instead of EON and has replaced Universal','Bond films will only be released in the USA from now on'],a:0,f:'Streaming gives the franchise a new global platform — a long tail of profit after the cinema run.'}
-  ]}
- ]},
-
-/* 3 — TIMELINE */
-{id:'time',short:'Timeline',title:'The campaign timeline',tag:'Mission 3',mins:4,
- walt:'<b>Goal:</b> understand how a campaign builds hype over time — and how it survived 18 months of delays.',
- blocks:[
-  {t:'html',h:()=>`<div class="split"><div><img src="${IMG.teaser}" alt="No Time to Die teaser poster" style="border-radius:8px"><div class="imgcap">The teaser poster — released on James Bond Day</div></div>
-   <div class="card" style="margin:0"><h3>A campaign that lasted two years</h3><p>The marketing started almost <b>two years</b> before audiences saw the film. Then Covid closed cinemas and the release moved three times — the first major film to be delayed by the pandemic. The campaign had to keep the world interested for a very long time.</p>
-   <p>Partners joined in: Heineken’s “Worth the Wait” advert with Daniel Craig even played on the long delay.</p></div></div>`},
-  {t:'order',id:'order3',title:'Put the campaign in order',how:'Tap the events in the order they happened, earliest first. Then check. (Dates show once you get it right.)',items:[
-   ['Teaser poster released worldwide on James Bond Day','5 Oct 2019'],
-   ['Billie Eilish releases the theme song','13 Feb 2020'],
-   ['Release postponed because of Covid-19','Mar 2020'],
-   ['Royal World Premiere at the Royal Albert Hall, streamed on YouTube','28 Sep 2021'],
-   ['UK cinema release','30 Sep 2021']
-  ]},
-  {t:'mcq',id:'cp3',cp:true,title:'Checkpoint 3',pass:2,how:'Get both right to unlock Mission 4.',qs:[
    {q:'Why release a teaser poster nearly two years early?',o:['To create an enigma and start global hype while giving little away','To show audiences the full cast and storyline as early as possible','Because the BBFC needed to see the poster before filming could begin','Because posters had to be printed before the cast could be announced'],a:0,f:'Teasers whet appetites — minimal information, maximum curiosity.'},
-   {q:'Why release the teaser on “James Bond Day” (5 October)?',o:['It’s the anniversary of the first Bond film, so fans are already talking','It is the date Daniel Craig was first announced as the new James Bond','It is the official start of the global cinema calendar for winter films','It is the date the BBFC gave No Time to Die its 12A certificate'],a:0,f:'It taps into an existing global fan event — free buzz.'}
+   {q:'Why did EON need Universal to distribute the film?',o:['Universal has worldwide cinema deals and a huge marketing budget','EON wanted Universal to rewrite and reshoot the action scenes','EON is legally banned from showing its own films in British cinemas','Universal owns the James Bond character and all of Ian Fleming’s novels'],a:0,f:'A production company makes the film; a global distributor gets it into cinemas around the world.'},
+   {q:'Releasing in the UK on 30 Sep and the US on 8 Oct helps because…',o:['It keeps global buzz together and limits piracy and spoilers','It gives American cinemas an extra week to build their IMAX screens','It lets the BBFC check the film again before it reaches US audiences','It means critics in each country must all review it on the same day'],a:0,f:'A tight release window across countries protects the box office.'}
   ]}
  ]},
 
 /* 4 — AUDIENCES */
-{id:'aud',short:'Audiences',title:'One brand, many audiences',tag:'Mission 4',mins:5,
+{id:'aud',short:'Audiences',title:'One brand, many audiences',tag:'Mission 3',mins:5,
  walt:'<b>Goal:</b> explain how different parts of the campaign hook different groups — which together make a <b>mass, global</b> audience.',
  blocks:[
   {t:'html',h:()=>`<div class="card"><h3>A global audience isn’t one group</h3>
@@ -325,15 +313,15 @@ const M=[
    ['Nomi, a Black woman carrying the 007 number',3,'Strong, active female representation — and more diverse too.'],
    ['Omega watch and Aston Martin partnerships',4,'Luxury brands sell the Bond lifestyle — wealth and aspiration.']
   ]},
-  {t:'mcq',id:'cp4',cp:true,title:'Checkpoint 4',pass:2,how:'Get both right to unlock Mission 5.',qs:[
+  {t:'mcq',id:'cp4',cp:true,title:'Checkpoint 4',pass:2,how:'Get both right to unlock Mission 4.',qs:[
    {q:'Why does a simple good-vs-evil story help reach a global audience?',o:['It is easy to follow across different cultures and languages','It means the film can be made without any expensive action scenes','It guarantees the BBFC will give the film a 12A certificate everywhere','It lets the film be released without subtitles or dubbing in any country'],a:0,f:'Universal narratives travel well — action and binary oppositions translate easily.'},
    {q:'The best overall point about the campaign is that…',o:['Different parts hook different groups, together making a mass audience','The campaign focused almost entirely on long-time male Bond fans in the UK','Every part of the campaign was designed to target exactly the same person','The campaign mainly relied on the film’s poster rather than other platforms'],a:0,f:'One brand, many ways in — that’s how a blockbuster reaches a mass audience.'}
   ]}
  ]},
 
 /* 5 — CASE FILES */
-{id:'cases',short:'Cases',title:'Case files',tag:'Mission 5',mins:6,minCases:2,
- walt:'<b>Goal:</b> pick <b>any two</b> of the four case files and explain, in your own words, how each one reaches a <b>global</b> audience. Your two answers go on your results card. Done early? Do a third.',
+{id:'cases',short:'Cases',title:'Case files',tag:'Mission 4',mins:4,minCases:1,
+ walt:'<b>Goal:</b> pick <b>any one</b> of the four case files and explain, in your own words, how it reaches a <b>global</b> audience. Your answer goes on your results card. Done early? Do another.',
  blocks:[
   {t:'html',h:()=>`<div class="grid2" style="margin-bottom:18px"><div class="card" style="margin:0"><h3>Synergy</h3><p>Brands working together for mutual benefit. Luxury partners (Omega, Aston Martin) sell the dream; affordable ones (adidas, Nokia, Heineken) let more people “live the Bond lifestyle”. Every partner advert is free marketing for the film, in every country that partner sells in.</p></div>
    <div class="card" style="margin:0"><h3>Convergence</h3><p>Everything on one device. Posters, partner adverts and products carry <b>#NoTimeToDie</b> or a link, so one tap goes from an advert → the trailer → 007.com → a ticket → the 007 Store.</p></div></div>`},
@@ -352,7 +340,7 @@ const M=[
  ]},
 
 /* 7 — FINAL ANSWER */
-{id:'final',short:'Answer',title:'Write the big answer',tag:'Mission 6',mins:12,
+{id:'final',short:'Answer',title:'Write the big answer',tag:'Mission 5',mins:11,
  walt:'<b>Goal:</b> write an exam answer to the big question using everything from today. This is your main proof of learning.',
  blocks:[
   {t:'sort',id:'judge',title:'Warm-up: judge the answers',how:'Three students answered the same question in paragraphs of about the same length. Read each one carefully — length won’t help you here. Tap a paragraph, then tap the level you think it deserves.',bins:['Level 1 <small>basic, general</small>','Level 2 <small>examples, some explanation</small>','Level 3 <small>precise, developed, global</small>'],items:[
@@ -373,7 +361,7 @@ const M=[
 ];
 
 /* ═══════════ STATE ═══════════ */
-const KEY='gcse-nttd-marketing-lesson-v2';
+const KEY='gcse-nttd-marketing-lesson-v3';
 const fresh=()=>({name:'',cls:'',start:null,cur:0,max:0,w:{},exit:{conf:0,unsure:''}});
 let ST=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ST=Object.assign(fresh(),s)}catch(e){}
@@ -437,9 +425,18 @@ function totals(){let got=0,out=0;
     if(b.t==='order'){out+=b.items.length;if(s&&s.done)got+=s.firstScore||0}
     if(b.t==='case'&&s&&s.qDone){out+=1;if(s.qFirst)got+=1}
   }));return {got,out}}
-function updateHeader(){const t=totals();$('#scorePill').textContent='★ '+t.got+' / '+t.out;
+function updateHeader(){const cp=$('#copyPill');if(cp){cp.style.display=ST.name&&ST.cur!==M.length-1?'':'none';cp.onclick=()=>copyText(buildText(),()=>toast('Copied — paste it into your Classroom private comment'))}
+const t=totals();$('#scorePill').textContent='★ '+t.got+' / '+t.out;
   $('#whoPill').textContent=ST.name?(ST.name+(ST.cls?' · '+ST.cls:'')):'';}
-function clock(){if(!ST.start){$('#clockPill').textContent='⏱ 0:00';return}
+const JUMP_MIN=25;
+function jumpBanner(){const fi=M.findIndex(m=>m.id==='final');const main=$('#main');if(!main)return;
+  const show=ST.start&&(Date.now()-ST.start)>=JUMP_MIN*60000&&ST.cur<fi&&ST.cur>0;
+  let b=$('#jumpBanner');
+  if(show&&!b){b=document.createElement('div');b.id='jumpBanner';b.className='fb info noprint';b.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;font-size:.95rem';
+    b.innerHTML='<span>⏰ <b>'+JUMP_MIN+' minutes are up.</b> Jump to the big answer now so you have time to write it — you can come back to this mission after.</span><button class="btn">Jump to the big answer →</button>';
+    b.querySelector('button').onclick=()=>{ST.max=Math.max(ST.max,fi);go(fi)};main.prepend(b)}
+  else if(!show&&b)b.remove()}
+function clock(){jumpBanner();if(!ST.start){$('#clockPill').textContent='⏱ 0:00';return}
   const s=Math.floor((Date.now()-ST.start)/1000);$('#clockPill').textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 setInterval(clock,1000);
 
@@ -457,7 +454,7 @@ function render(){const m=M[ST.cur];const main=$('#main');
   if(m.id!=='results'){const nb=document.createElement('div');nb.className='nextbar';main.appendChild(nb);renderNext(nb)}
   renderTrack();updateHeader();clock()}
 function renderNext(nb){const i=ST.cur,ok=missionDone(i);
-  nb.innerHTML=`<span class="need">${ok?'✅ Mission complete — on you go.':(ST.cur===0?'Enter your name and class and finish the Do Now to start.':(M[ST.cur].minCases?(()=>{const m=M[ST.cur],n=m.blocks.filter(b=>b.t==='case'&&blockDone(b)).length;return n+' of 2 case files complete. Each one needs the question answered AND your answer filed.'})():'Finish every activity and pass the checkpoint to unlock the next mission.'))}</span><button class="btn" ${ok?'':'disabled'}>${i===M.length-2?'Go to my results card →':'Next mission →'}</button>`;
+  nb.innerHTML=`<span class="need">${ok?'✅ Mission complete — on you go.':(ST.cur===0?'Enter your name and class and finish the Do Now to start.':(M[ST.cur].minCases?(()=>{const m=M[ST.cur],n=m.blocks.filter(b=>b.t==='case'&&blockDone(b)).length;return n+' of '+m.minCases+' case file'+(m.minCases>1?'s':'')+' complete. A case file needs the question answered AND your answer filed.'})():'Finish every activity and pass the checkpoint to unlock the next mission.'))}</span><button class="btn" ${ok?'':'disabled'}>${i===M.length-2?'Go to my results card →':'Next mission →'}</button>`;
   nb.querySelector('button').onclick=()=>{if(!missionDone(i))return;ST.max=Math.max(ST.max,i+1);go(i+1)}}
 function refreshNext(){const nb=document.querySelector('.nextbar');if(nb)renderNext(nb);
   if(missionDone(ST.cur))ST.max=Math.max(ST.max,ST.cur+1);save();renderTrack();updateHeader()}
@@ -496,15 +493,15 @@ BLK.mcq=(el,b)=>{const s=W(b.id);
         else h+=`<div class="fb no">✗ Not quite — have another look before you retry.</div>`}
       h+='</div>'});
     if(!s.checked)h+=`<div class="btnrow"><button class="btn chk">Check my answers</button><span class="wc">${Object.keys(pick).length} / ${b.qs.length} answered</span></div>`;
-    else if(!done)h+=`<div class="result fail">You scored ${s.last}/${b.qs.length}. You need ${b.pass} to pass. Look again at the ones marked ✗ — the options will be shuffled.</div><div class="btnrow"><button class="btn red retry">Try again</button></div>`;
-    else h+=`<div class="result pass">${b.pass?'Checkpoint passed':'Done'} — ${s.last}/${b.qs.length}${s.tries>1?' (after '+s.tries+' attempts)':''}. ${s.forced?'You’ve unlocked the next step, but revisit this topic.':''}</div>`;
+    else if(!done)h+=`<div class="result fail">You scored ${s.last}/${b.qs.length}. You need ${b.pass} to pass. Look again at the ones marked ✗ — one more try, then it unlocks either way.</div><div class="btnrow"><button class="btn red retry">Try again</button></div>`;
+    else h+=s.forced?`<div class="result fail">Unlocked after ${s.tries} attempts (${s.last}/${b.qs.length}). Read the green answers above so you know them for next time.</div>`:`<div class="result pass">${b.pass?'Checkpoint passed':'Done'} — ${s.last}/${b.qs.length}${s.tries>1?' (after '+s.tries+' attempts)':''}.</div>`;
     h+='</div>';el.innerHTML=h;
     el.querySelectorAll('.opts button').forEach(bt=>bt.onclick=()=>{s.pick=s.pick||{};s.pick[+bt.dataset.q]=+bt.dataset.k;save();draw()});
     const c=el.querySelector('.chk');if(c)c.onclick=()=>{pick=s.pick||{};
       if(Object.keys(pick).length<b.qs.length){toast('Answer every question first');return}
       const sc=b.qs.filter((q,qi)=>pick[qi]===q.a).length;s.checked=true;s.last=sc;s.tries=(s.tries||0)+1;
       if(s.first==null)s.first=sc;
-      if(sc>=b.pass){s.done=true}else if(s.tries>=3){s.done=true;s.forced=true}
+      if(sc>=b.pass){s.done=true}else if(s.tries>=2){s.done=true;s.forced=true}
       save();draw();refreshNext()};
     const r=el.querySelector('.retry');if(r)r.onclick=()=>{s.checked=false;
       const keep={};b.qs.forEach((q,qi)=>{if(s.pick[qi]===q.a)keep[qi]=q.a});s.pick=keep;
@@ -616,11 +613,11 @@ const MODEL=`<p>No Time to Die reaches a global audience first through its <b>di
 <p><b>Synergy</b> with promotional partners extended the reach further. Global brands like Omega, Heineken and adidas advertised the film to their own customers in every country they sell in — Omega’s advert reached around 29 million YouTube views in four weeks — while affordable partners let younger audiences “live the Bond lifestyle”. Billie Eilish’s theme, released on a Universal-owned label, reached Gen Z fans through streaming.</p>
 <p>Finally, <b>technological convergence</b> tied everything together: 007.com, social media and #NoTimeToDie meant one click could take an audience member from a partner advert to the trailer, a ticket or the 007 Store, and the Royal premiere was streamed live on YouTube, turning a London event into free global publicity.</p>`;
 BLK.final=(el,b)=>{const s=W(b.id);s.text=s.text||'';s.checks=s.checks||[];
-  const MIN=100;
+  const MIN=80;
   const draw=()=>{const n=words(s.text),hits=TRACK.map(t=>t[1].test(s.text));
     let h=`<div class="w cp${s.done?' complete':''}"><div class="wt"><h3>🎯 The big question · 10 marks</h3><span class="badge">${s.done?'✓ Submitted':'Main task'}</span></div>
     <div class="callout" style="margin-top:4px"><b>Exam question:</b> ${BIGQ} <b>[10]</b></div>
-    <p class="how">Aim for <b>3 developed paragraphs</b>. Each one: make a point → give a <b>specific NTTD example</b> → <b>explain</b> why it helps reach a <b>global</b> audience. Use key terms. The tracker lights up as you cover each area — aim for 5 or more.</p>`;
+    <p class="how">Aim for <b>2 developed paragraphs</b>. Each one: make a point → give a <b>specific NTTD example</b> → <b>explain</b> why it helps reach a <b>global</b> audience. Use key terms. The tracker lights up as you cover each area — aim for 4 or more.</p>`;
     if(!s.done){h+=`<div class="starters"><span class="wc" style="margin-right:4px">Sentence starters:</span>${STARTERS.map((t,i)=>`<button data-s="${i}">${t}</button>`).join('')}</div>
       <textarea id="fa" rows="14" placeholder="Write your answer here…">${esc(s.text)}</textarea>
       <div class="wc" id="fwc">${gate(s.text,MIN).label}</div>
@@ -674,14 +671,14 @@ BLK.exit=(el,b)=>{const e=ST.exit;
 let resEl=null;
 BLK.results=(el,b)=>{resEl=el;drawResults()};
 function hashCode(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return ('0000'+(Math.abs(h)%65536).toString(16).toUpperCase()).slice(-4)}
-const TOPIC={terms:'key terms',dist:'distribution',time:'the campaign timeline',aud:'audiences'};
+const TOPIC={terms:'key terms',dist:'distribution and the campaign',aud:'audiences'};
 function summary(){
   const rows=[],get=id=>ST.w[id]||{};
   M.forEach(m=>{const topic=TOPIC[m.id]||'';
     m.blocks.forEach(b=>{const s=get(b.id);
       if(b.t==='mcq'){const n=b.qs.length;
         if(b.id==='donow')rows.push(['Do Now quiz',s.first!=null?s.first+' out of '+n:'not done']);
-        else rows.push(['Checkpoint: '+topic,s.first==null?'not done':s.tries<=1?'✓ passed first time ('+s.first+'/'+n+')':(s.forced?'⚠ unlocked after 3 tries':'✓ passed on try '+s.tries)+' (first try '+s.first+'/'+n+')'])}
+        else rows.push(['Checkpoint: '+topic,s.first==null?'not done':s.tries<=1?'✓ passed first time ('+s.first+'/'+n+')':(s.forced?'⚠ unlocked after 2 tries':'✓ passed on try '+s.tries)+' (first try '+s.first+'/'+n+')'])}
       if(b.t==='match')rows.push(['Key terms matching',s.done?(s.miss?s.miss+' mistake'+(s.miss===1?'':'s'):'no mistakes'):'not done']);
       if(b.t==='sort'){const lab={sort2:'Who made, distributed and showed it (sorting)',sort4:'Which audience each part hooks (sorting)',judge:'Judging the example answers'}[b.id]||b.title;
         rows.push([lab,s.done?(s.miss?s.miss+' mistake'+(s.miss===1?'':'s'):'no mistakes'):'not done'])}
@@ -714,14 +711,27 @@ function feedback(){const f=ST.w.finalAns||{};const hits=f.text?TRACK.map(t=>t[1
   const good=[];
   if(f.submitted&&f.tracker>=6)good.push('your big answer covers '+f.tracker+' of the 9 topic areas');
   const firsts=M.map(m=>m.blocks.find(b=>b.cp)).filter(Boolean).filter(b=>(ST.w[b.id]||{}).tries===1).length;
-  if(firsts)good.push('you passed '+firsts+' of 4 checkpoints first time');
+  if(firsts)good.push('you passed '+firsts+' of '+M.filter(m=>m.blocks.some(b=>b.cp)).length+' checkpoints first time');
   if(hits[8])good.push('you explained your points, not just listed them');
-  return {wwg:good.length?good.join('; ').replace(/^./,c=>c.toUpperCase())+'.':'You completed the mission — well done for getting to the end.',focus}}
+  return {wwg:good.length?good.join('; ').replace(/^./,c=>c.toUpperCase())+'.':(f.fullDone?'You completed the mission — well done for getting to the end.':'You made a start — keep going next lesson.'),focus}}
 function findB(id){for(const m of M)for(const b of m.blocks)if(b.id===id)return b}
-function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},rows=summary();
+function resultData(){const t=totals(),f=ST.w.finalAns||{},rows=summary();
   const mins=ST.start?Math.round(((f.submittedAt||Date.now())-ST.start)/60000):0;
   const code='NTTD-'+hashCode(ST.name+'|'+ST.cls+'|'+t.got+'|'+(f.text||''));
-  const pct=t.out?Math.round(t.got/t.out*100):0;const fb=feedback();
+  const pct=t.out?Math.round(t.got/t.out*100):0;
+  return {t,f,rows,mins,code,pct,fb:feedback(),finished:!!(f.fullDone&&ST.exit.conf)}}
+function buildText(){const {t,f,rows,mins,code,pct,fb,finished}=resultData();
+  let s=`MISSION: GLOBAL BOND — No Time to Die marketing lesson\n${ST.name} · ${ST.cls} · ${new Date().toLocaleString('en-GB')} · ${mins} min · Code ${code}\n`;
+  if(!finished)s+=`⚠ NOT FINISHED — reached: ${M[ST.max].tag} (${M[ST.max].title})\n`;
+  s+=`\nRight first time: ${pct}% (${t.got} of ${t.out}) · Confidence: ${ST.exit.conf||'-'} of 5\nWhat went well: ${fb.wwg}\nFocus: ${fb.focus}\n\n`;
+  rows.forEach(r=>s+=`- ${r[0]}: ${r[1]}\n`);
+  s+=`\nBIG QUESTION: ${BIGQ}\n\n${f.text||'(not submitted)'}\n`;
+  if(f.improve)s+=`\nWhat I would improve: ${f.improve}\n`;
+  if(ST.exit.unsure)s+=`Still unsure about: ${ST.exit.unsure}\n`;
+  ['caseA','caseB','caseC','caseD'].forEach((id,i)=>{const c=ST.w[id]||{};if(c.locked)s+=`\nCase file ${'ABCD'[i]}: ${c.text}\n`});
+  return s}
+function copyText(tx,done){(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){alert(tx)}ta.remove()})}
+function drawResults(){if(!resEl)return;const {t,f,rows,mins,code,pct,fb}=resultData();
   const cases=['caseA','caseB','caseC','caseD'].map((id,i)=>{const s=ST.w[id]||{};return s.locked?`<h4>Case file ${'ABCD'[i]}</h4><div class="locked">${esc(s.text)}</div>`:''}).join('');
   const ready=ST.exit.conf>0;
   resEl.innerHTML=`<div class="w complete noprint" style="border-left-color:var(--green)"><div class="wt"><h3 style="color:#a5eebc">📤 How to hand in your evidence</h3></div>
@@ -744,18 +754,7 @@ function drawResults(){if(!resEl)return;const t=totals(),f=ST.w.finalAns||{},row
    ${ST.exit.unsure?`<h4>Still unsure about</h4><div class="locked">${esc(ST.exit.unsure)}</div>`:''}
    ${cases}</div></div>
    <div class="btnrow noprint" style="margin-top:18px"><button class="btn ghost" id="rst">Start fresh (next student)</button><span class="wc">Only press this after you’ve handed in.</span></div>`;
-  const text=()=>{let s=`MISSION: GLOBAL BOND — No Time to Die marketing lesson\n${ST.name} · ${ST.cls} · ${new Date().toLocaleString('en-GB')} · ${mins} min · Code ${code}\n\nRight first time: ${pct}% (${t.got} of ${t.out}) · Confidence: ${ST.exit.conf||'-'} of 5\nWhat went well: ${fb.wwg}\nFocus: ${fb.focus}\n\n`;
-    rows.forEach(r=>s+=`- ${r[0]}: ${r[1]}\n`);
-    s+=`\nBIG QUESTION: ${BIGQ}\n\n${f.text||'(not submitted)'}\n`;
-    if(f.improve)s+=`\nWhat I would improve: ${f.improve}\n`;
-    if(ST.exit.unsure)s+=`Still unsure about: ${ST.exit.unsure}\n`;
-    ['caseA','caseB','caseC','caseD'].forEach((id,i)=>{const c=ST.w[id]||{};if(c.text)s+=`\nCase file ${'ABCD'[i]}: ${c.text}\n`});
-    return s};
-  resEl.querySelector('#cpy').onclick=()=>{const tx=text();
-    (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{toast('Copied! Now paste it into Google Classroom');const d=resEl.querySelector('#cpyDone');if(d)d.innerHTML='<b style="color:#a5eebc">✓ Copied — go to step 2</b>'}).catch(()=>{const ta=document.createElement('textarea');ta.value=tx;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){alert(tx)}ta.remove()})};
-  const _p=resEl.querySelector('#prt');if(_p)_p.onclick=()=>window.print();
-  const _d=resEl.querySelector('#dl');if(_d)_d.onclick=()=>{const blob=new Blob([text()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=('NTTD marketing - '+ST.name).replace(/[^\w\s.-]/g,'')+'.txt';document.body.appendChild(a);a.click();a.remove()};
+  resEl.querySelector('#cpy').onclick=()=>copyText(buildText(),()=>{toast('Copied! Now paste it into Google Classroom');const d=resEl.querySelector('#cpyDone');if(d)d.innerHTML='<b style="color:#a5eebc">✓ Copied — go to step 2</b>'});
   resEl.querySelector('#rst').onclick=resetAll}
 
 /* guard: don't land beyond unlocked */
