@@ -45,43 +45,47 @@ h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,36px
 .view.on{display:flex;}
 
 /* ---------- STEP 1 ---------- */
-#v1{flex-direction:column;}
-.rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;}
-.row{flex:1;display:grid;grid-template-columns:minmax(190px,19%) 1fr;gap:12px;align-items:stretch;background:var(--raised);border:2px solid var(--line);border-radius:2px;padding:4px 8px 4px 4px;min-height:52px;}
+#v1{gap:14px;}
+.rows{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
+.row{flex:1;display:grid;grid-template-columns:clamp(150px,15vw,230px) 1fr;gap:12px;align-items:stretch;background:var(--raised);border:2px solid var(--line);border-radius:2px;padding:3px 8px 3px 3px;min-height:40px;cursor:pointer;}
+.row:hover{border-color:var(--gold);}
 .row.correct{border-color:var(--good);background:var(--good-bg);}
 .row.wrong{border-color:var(--bad);background:var(--bad-bg);}
-.slot{border:3px dashed var(--gold);background:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:2px;cursor:pointer;padding:3px;}
-.slot.hover,.slot.target{background:var(--gold-pale);border-style:solid;}
+.slot{border:3px dashed var(--gold);background:var(--paper);display:flex;align-items:center;justify-content:center;border-radius:2px;padding:2px;}
+.row.hover .slot{background:var(--gold-pale);border-style:solid;}
 .row.correct .slot{border-color:var(--good);border-style:solid;background:#fff;}
 .row.wrong .slot{border-color:var(--bad);border-style:solid;background:#fff;}
-.def{font-size:clamp(14px,1.2vw,21px);display:flex;align-items:center;}
-.foot1{flex-shrink:0;display:flex;gap:10px;align-items:stretch;margin-top:10px;}
-.bank-wrap{flex:1;background:var(--ink);padding:8px 10px;border-radius:2px;}
-.bank-label{color:var(--gold-soft);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 6px 2px;}
-.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;}
-.bank.hover{outline:3px dashed var(--gold-soft);outline-offset:3px;}
-.ctrl{display:flex;flex-direction:column;gap:6px;justify-content:center;flex-shrink:0;}
-.ctrl .score{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;text-align:center;min-height:1.2em;}
+.def{font-size:clamp(13px,1.15vw,20px);display:flex;align-items:center;line-height:1.3;}
 
-.chip{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(15px,1.2vw,20px);text-transform:uppercase;letter-spacing:.02em;background:var(--chip);color:#fff;border:2px solid var(--chip);padding:8px 13px;border-radius:2px;cursor:grab;touch-action:none;min-height:46px;display:flex;align-items:center;}
-.slot .chip{width:100%;justify-content:center;padding:6px;text-align:center;min-height:40px;}
-.chip.sel{background:var(--gold);border-color:var(--ink);box-shadow:0 0 0 3px var(--gold-soft);}
-.chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;box-shadow:0 8px 20px rgba(0,0,0,.35);}
-.chip.dragging{opacity:.3;}
-.chip.used{opacity:.25;pointer-events:none;}
-.done-banner{display:none;margin-top:8px;flex-shrink:0;border:2px solid var(--ink);background:var(--gold-pale);padding:8px 12px;font-size:clamp(13px,1.1vw,17px);align-items:center;gap:12px;}
-.done-banner.show{display:flex;}
+.panel{width:clamp(220px,20vw,330px);flex-shrink:0;display:flex;flex-direction:column;gap:8px;}
+.current{background:var(--ink);color:#fff;border-radius:2px;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.current .count{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;}
+.current .big{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(20px,2vw,34px);background:var(--chip);border:3px solid var(--gold-soft);padding:14px 16px;border-radius:2px;cursor:grab;touch-action:none;width:100%;line-height:1.1;}
+.current .big.dragging{opacity:.3;}
+.current .how{font-size:clamp(11.5px,.9vw,14px);color:#ddd;line-height:1.35;}
+.current .finished{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(16px,1.4vw,22px);color:var(--gold-soft);}
+.progress{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;}
+.progress i{width:12px;height:12px;border-radius:50%;background:#555;display:block;}
+.progress i.done{background:var(--gold-soft);}
+.panel .btn{width:100%;}
+.panel .score{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;text-align:center;min-height:1.2em;}
+.panel .msg{font-size:clamp(12px,.95vw,15px);text-align:center;min-height:1.2em;}
+.panel .spacer{flex:1;}
+
+.chip{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(13px,1.1vw,19px);text-transform:uppercase;letter-spacing:.02em;background:var(--chip);color:#fff;border:2px solid var(--chip);padding:6px 10px;border-radius:2px;cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;}
+.slot .chip{width:100%;height:100%;min-height:32px;}
+.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;box-shadow:0 8px 20px rgba(0,0,0,.35);}
 
 /* ---------- STEP 2 ---------- */
 #v2{gap:12px;}
 .stage{position:relative;flex:1;min-width:0;background:#fff;border:2px solid var(--line);border-radius:2px;overflow:hidden;touch-action:none;}
 .stage.hover{border-color:var(--gold);}
-.cover{position:absolute;line-height:0;outline:3px solid var(--ink);}
+.cover{position:absolute;z-index:1;line-height:0;outline:3px solid var(--ink);}
 .cover img{width:100%;height:100%;display:block;}
 .region{position:absolute;border:3px solid var(--good);background:rgba(63,107,63,.12);pointer-events:none;opacity:0;transition:opacity .2s;}
 .region.on{opacity:1;}
-svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;}
-svg.lines line{stroke:var(--ink);stroke-width:2.5;}
+svg.lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible;}
+svg.lines line{stroke:var(--ink);stroke-width:3;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff);}
 svg.lines line.good{stroke:var(--good);}
 svg.lines line.bad{stroke:var(--bad);}
 .dot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;z-index:3;}
@@ -95,22 +99,27 @@ svg.lines line.bad{stroke:var(--bad);}
 .label .x:hover{background:rgba(255,255,255,.2);opacity:1;}
 .label .note{display:none;white-space:normal;font-family:'IBM Plex Mono',monospace;text-transform:none;font-weight:500;font-size:clamp(11px,.85vw,14px);line-height:1.3;margin-top:4px;width:max-content;max-width:calc(var(--lw,260px) - 40px);}
 .notes-on .label .note{display:block;}
-.side{width:clamp(190px,14vw,250px);flex-shrink:0;display:flex;flex-direction:column;gap:8px;}
-.bank2{background:var(--ink);padding:8px;border-radius:2px;display:flex;flex-direction:column;gap:6px;flex:1;min-height:0;overflow:auto;}
-.bank2 .chip{justify-content:center;}
-.side .btn{width:100%;}
-.side .score{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;text-align:center;min-height:1.2em;}
 .tip{font-size:12px;color:var(--ink-soft);line-height:1.35;margin:0;}
 
+@media (max-height:820px){
+  .app{padding:8px 14px 10px;}
+  .kicker{display:none;}
+  .head{padding-bottom:6px;margin-bottom:8px;}
+  h1{font-size:clamp(20px,2vw,28px);}
+  .task{font-size:13px;margin-top:2px;}
+  .step-btn{min-height:40px;padding:6px 10px;}
+  .timer{font-size:30px;}
+  .btn{min-height:38px;padding:6px 10px;}
+  .btn.small{min-height:30px;padding:3px 8px;}
+  .current{padding:10px;gap:7px;}
+}
 @media (max-width:900px){
   .app{height:auto;}
   .head{flex-wrap:wrap;}
   .view.on{flex-direction:column;}
   .row{grid-template-columns:1fr;}
-  .foot1{flex-direction:column;}
   .stage{height:80vh;flex:none;}
-  .side{width:100%;}
-  .bank2{flex-direction:row;flex-wrap:wrap;}
+  .panel{width:100%;}
 }
 </style>
 </head>
@@ -137,20 +146,17 @@ svg.lines line.bad{stroke:var(--bad);}
 
   <!-- STEP 1 -->
   <div class="view on" id="v1">
-    <div class="rows" id="rows"></div>
-    <div class="done-banner" id="done1">All 9 linked! <button class="btn primary" id="goStep2">Next: annotate the GQ cover ▶</button></div>
-    <div class="foot1">
-      <div class="bank-wrap">
-        <p class="bank-label">Word bank</p>
-        <div class="bank" id="bank"></div>
-      </div>
-      <div class="ctrl">
-        <button class="btn primary" id="check1">✓ Check</button>
-        <button class="btn" id="reveal1">Reveal all</button>
-        <button class="btn" id="reset1">Reset</button>
-        <div class="score" id="score1"></div>
-      </div>
+    <div class="panel">
+      <div class="current" id="cur1"></div>
+      <button class="btn primary" id="check1">✓ Check</button>
+      <button class="btn" id="reveal1">Reveal all</button>
+      <button class="btn" id="reset1">Reset</button>
+      <div class="score" id="score1"></div>
+      <div class="msg" id="msg1"></div>
+      <div class="spacer"></div>
+      <button class="btn" id="goStep2" style="display:none">Next: annotate the cover ▶</button>
     </div>
+    <div class="rows" id="rows"></div>
   </div>
 
   <!-- STEP 2 -->
@@ -159,9 +165,8 @@ svg.lines line.bad{stroke:var(--bad);}
       <svg class="lines" id="lines"></svg>
       <div class="cover" id="cover"><img src="gq-cover-2019.jpg" alt="British GQ, August 2019 front cover featuring Raheem Sterling with black angel wings" draggable="false"></div>
     </div>
-    <div class="side">
-      <div class="bank2" id="bank2"></div>
-      <p class="tip">Drag a term into the white space. Then drag its <b style="color:var(--orange)">dot</b> onto the feature on the cover.</p>
+    <div class="panel">
+      <div class="current" id="cur2"></div>
       <button class="btn primary" id="check2">✓ Check</button>
       <button class="btn" id="notes2">💬 GQ notes</button>
       <button class="btn" id="reveal2">Show answers</button>
@@ -231,75 +236,67 @@ svg.lines line.bad{stroke:var(--bad);}
     });
   }
 
-  /* ===================== STEP 1: link the terms ===================== */
-  var rowsEl=$('rows'), bankEl=$('bank'), selected=null;
+  function curHTML(q, done, how, doneMsg){
+    var k = N - q.length;
+    var dots=''; for(var j=0;j<N;j++) dots+='<i'+(j<k?' class="done"':'')+'></i>';
+    if(!q.length) return '<div class="count">All '+N+' placed</div><div class="finished">'+doneMsg+'</div><div class="progress">'+dots+'</div>';
+    return '<div class="count">Term '+(k+1)+' of '+N+'</div><div class="big" id="'+done+'">'+ITEMS[q[0]].term+'</div><div class="progress">'+dots+'</div><div class="how">'+how+'</div>';
+  }
+
+  /* ===================== STEP 1: link the terms (one term at a time) ===================== */
+  var rowsEl=$('rows'), queue1=[], placed1={};
   ITEMS.forEach(function(it,i){
     var row=document.createElement('div'); row.className='row'; row.dataset.idx=i;
-    row.innerHTML='<div class="slot" data-idx="'+i+'"></div><div class="def">'+it.def+'</div>';
+    row.innerHTML='<div class="slot"></div><div class="def">'+it.def+'</div>';
+    row.addEventListener('click', function(e){
+      var c=e.target.closest('.chip');
+      if(c){ if(!row.classList.contains('correct')) unplace1(i); return; }
+      if(queue1.length) place1(i);
+    });
     rowsEl.appendChild(row);
   });
-  function chip1(i){
-    var c=document.createElement('div'); c.className='chip'; c.dataset.idx=i; c.textContent=ITEMS[i].term;
-    c.addEventListener('pointerdown', function(e){
-      if(e.button) return;
-      deselect();
-      ghostDrag(e, c, function(el){ return el ? (el.closest('.slot') || el.closest('#bank')) : null; },
-        function(t){ if(t && t.classList.contains('slot')) place(c,t); else if(t) toBank(c); },
-        function(){ tapChip(c); });
-    });
-    return c;
-  }
-  function fillBank(){ bankEl.innerHTML=''; order().forEach(function(i){ bankEl.appendChild(chip1(i)); }); }
   function mark(row,cls){ row.classList.remove('correct','wrong'); if(cls) row.classList.add(cls); }
-  function place(c, slot){
-    var ex=slot.querySelector('.chip'); if(ex && ex!==c) bankEl.appendChild(ex);
-    var old=c.parentElement.classList.contains('slot')?c.parentElement:null;
-    slot.appendChild(c); mark(slot.parentElement); if(old&&old!==slot) mark(old.parentElement);
-    deselect(); score1(false);
+  function drawRow(i){
+    var row=rowsEl.children[i], slot=row.querySelector('.slot');
+    slot.innerHTML = placed1[i]!==undefined ? '<div class="chip">'+ITEMS[placed1[i]].term+'</div>' : '';
   }
-  function toBank(c){
-    var old=c.parentElement.classList.contains('slot')?c.parentElement:null;
-    bankEl.appendChild(c); if(old) mark(old.parentElement); deselect(); score1(false);
+  function place1(i){
+    var t=queue1.shift();
+    if(placed1[i]!==undefined) queue1.push(placed1[i]);
+    placed1[i]=t; mark(rowsEl.children[i]); drawRow(i); render1();
   }
-  function select(c){ deselect(); selected=c; c.classList.add('sel'); rowsEl.querySelectorAll('.slot').forEach(function(s){s.classList.add('target');}); }
-  function deselect(){ if(selected) selected.classList.remove('sel'); selected=null; rowsEl.querySelectorAll('.slot.target').forEach(function(s){s.classList.remove('target');}); }
-  function tapChip(c){
-    var inSlot=c.parentElement.classList.contains('slot');
-    if(inSlot && c.parentElement.parentElement.classList.contains('wrong')){ toBank(c); return; }
-    if(selected===c){ deselect(); return; }
-    if(selected && inSlot){ place(selected, c.parentElement); return; }
-    select(c);
+  function unplace1(i){
+    queue1.unshift(placed1[i]); delete placed1[i]; mark(rowsEl.children[i]); drawRow(i); render1();
   }
-  rowsEl.addEventListener('click', function(e){
-    var slot=e.target.closest('.slot'); if(!slot || e.target.closest('.chip')) return;
-    if(selected) place(selected, slot);
-  });
+  function render1(){
+    $('cur1').innerHTML = curHTML(queue1, 'big1', 'Tap the definition it matches, or drag it there.', 'Press ✓ Check');
+    var big=$('big1');
+    if(big) big.addEventListener('pointerdown', function(e){
+      if(e.button) return;
+      ghostDrag(e, big, function(el){ return el ? el.closest('.row') : null; },
+        function(row){ if(row) place1(+row.dataset.idx); }, function(){});
+    });
+    score1(false);
+  }
   function score1(show){
-    var n=rowsEl.querySelectorAll('.row.correct').length;
+    var n=rowsEl.querySelectorAll('.row.correct').length, w=rowsEl.querySelectorAll('.row.wrong').length;
     $('score1').textContent = (show||n) ? n+' / '+N : '';
-    $('done1').classList.toggle('show', n===N);
+    $('msg1').textContent = w ? 'Tap a red answer to try it again.' : (n===N ? 'Brilliant: all correct!' : '');
+    $('goStep2').style.display = n===N ? '' : 'none';
   }
   function check1(){
-    deselect();
-    Array.prototype.forEach.call(rowsEl.children,function(row){
-      var c=row.querySelector('.chip'); mark(row, c ? (c.dataset.idx===row.dataset.idx?'correct':'wrong') : null);
+    Array.prototype.forEach.call(rowsEl.children,function(row,i){
+      mark(row, placed1[i]===undefined ? null : (placed1[i]===i ? 'correct' : 'wrong'));
     });
     score1(true);
   }
   $('check1').onclick=check1;
-  $('reveal1').onclick=function(){
-    deselect();
-    Array.prototype.forEach.call(rowsEl.children,function(row){
-      var slot=row.querySelector('.slot'), c=document.querySelector('#v1 .chip[data-idx="'+row.dataset.idx+'"]');
-      var ex=slot.querySelector('.chip'); if(ex&&ex!==c) bankEl.appendChild(ex); slot.appendChild(c);
-    });
-    check1();
-  };
-  $('reset1').onclick=function(){ deselect(); Array.prototype.forEach.call(rowsEl.children,function(r){ mark(r); r.querySelector('.slot').innerHTML=''; }); fillBank(); score1(false); };
+  $('reveal1').onclick=function(){ queue1=[]; ITEMS.forEach(function(_,i){ placed1[i]=i; drawRow(i); }); render1(); check1(); };
+  $('reset1').onclick=function(){ queue1=order(); placed1={}; ITEMS.forEach(function(_,i){ mark(rowsEl.children[i]); drawRow(i); }); render1(); };
   $('goStep2').onclick=function(){ go(2); };
 
   /* ===================== STEP 2: annotate the cover ===================== */
-  var stage=$('stage'), coverEl=$('cover'), svg=$('lines'), bank2=$('bank2');
+  var stage=$('stage'), coverEl=$('cover'), svg=$('lines');
   var AR = 800/1043; // cover width / height
   var anns = {};     // idx -> {dot:[x%,y%] on cover, lab:[fx,fy] fraction of stage, el, dotEl, line}
   var box = {x:0,y:0,w:0,h:0,sw:0,sh:0};
@@ -332,21 +329,20 @@ svg.lines line.bad{stroke:var(--bad);}
     return [half/box.sw, clamp(p[1],30,box.sh-30)/box.sh];
   }
 
-  function chip2(i){
-    var c=document.createElement('div'); c.className='chip'; c.dataset.idx=i; c.textContent=ITEMS[i].term;
-    c.addEventListener('pointerdown', function(e){
+  var queue2=[];
+  function render2(){
+    $('cur2').innerHTML = curHTML(queue2, 'big2', 'Drag it into the white space (or tap the cover where it belongs). Then move its dot onto the feature.', 'Press ✓ Check');
+    var big=$('big2');
+    if(big) big.addEventListener('pointerdown', function(e){
       if(e.button) return;
-      ghostDrag(e, c, function(el){ return el && el.closest('#stage') ? stage : null; },
-        function(t, ev){ if(t) add(i, stagePt(ev)); },
-        function(){ // tap: drop into the next free margin spot
-          var used=Object.keys(anns).length, left=used%2===0;
-          var p=[left? box.x*0.5 : box.x+box.w+box.x*0.5, box.y + 40 + Math.floor(used/2)*(box.h-80)/4];
-          add(i, p);
-        });
+      ghostDrag(e, big, function(el){ return el && el.closest('#stage') ? stage : null; },
+        function(t, ev){ if(t) add(queue2[0], stagePt(ev)); }, function(){});
     });
-    return c;
   }
-  function fillBank2(){ bank2.innerHTML=''; order().forEach(function(i){ bank2.appendChild(chip2(i)); }); }
+  stage.addEventListener('click', function(e){
+    if(e.target.closest('.label') || e.target.closest('.dot') || !queue2.length) return;
+    add(queue2[0], stagePt(e));
+  });
 
   function add(i, p, dotPct){
     if(anns[i]) remove(i);
@@ -360,7 +356,7 @@ svg.lines line.bad{stroke:var(--bad);}
     a.el.innerHTML=ITEMS[i].term+'<span class="x" title="Remove">✕</span><div class="note">'+ITEMS[i].ex+'</div>';
     stage.appendChild(a.el);
     anns[i]=a;
-    var c=bank2.querySelector('.chip[data-idx="'+i+'"]'); if(c) c.classList.add('used');
+    queue2=queue2.filter(function(q){ return q!==i; }); render2();
 
     a.el.addEventListener('pointerdown', function(e){
       if(e.button) return;
@@ -381,7 +377,7 @@ svg.lines line.bad{stroke:var(--bad);}
     var a=anns[i]; if(!a) return;
     a.el.remove(); a.dotEl.remove(); a.line.remove(); delete anns[i];
     $('reg'+i).classList.remove('on');
-    var c=bank2.querySelector('.chip[data-idx="'+i+'"]'); if(c) c.classList.remove('used');
+    if(queue2.indexOf(i)<0){ queue2.unshift(i); render2(); }
   }
   function draw(i){
     var a=anns[i], d=dotPx(a), l=labPx(a);
@@ -424,12 +420,12 @@ svg.lines line.bad{stroke:var(--bad);}
     check2();
     document.querySelectorAll('.region.on').forEach(function(r){ r.classList.remove('on'); }); // keep the answer view uncluttered
   };
-  $('reset2').onclick=function(){ Object.keys(anns).forEach(function(k){ remove(+k); }); score2(false); };
+  $('reset2').onclick=function(){ Object.keys(anns).forEach(function(k){ remove(+k); }); queue2=order(); render2(); score2(false); };
   $('notes2').onclick=function(){ stage.classList.toggle('notes-on'); this.classList.toggle('on'); };
 
   /* ===================== Steps + timer ===================== */
-  var TASK={1:'<b>Step 1:</b> link each term to its definition. Do the ones you <b>KNOW</b> first, then use elimination. Tap a term, then tap a box (or drag it).',
-            2:'<b>Step 2:</b> drag each term into the white space and point its dot at the feature on the GQ cover. Copy the annotations onto your sheet.'};
+  var TASK={1:'<b>Step 1:</b> link each term to its definition, one at a time. Tap the matching definition (or drag the term onto it).',
+            2:'<b>Step 2:</b> place each term in the white space and point its dot at the feature on the GQ cover. Copy the annotations onto your sheet.'};
   function go(n){
     document.querySelectorAll('.step-btn').forEach(function(b){ b.classList.toggle('on', +b.dataset.step===n); });
     $('v1').classList.toggle('on', n===1); $('v2').classList.toggle('on', n===2);
@@ -448,7 +444,7 @@ svg.lines line.bad{stroke:var(--bad);}
   };
   $('timerReset').onclick=function(){ clearInterval(tick); tick=null; left=LEN; drawT(); tBtn.textContent='▶ Start'; };
 
-  fillBank(); fillBank2(); drawT(); go(1);
+  queue1=order(); queue2=order(); render1(); render2(); drawT(); go(1);
 })();
 </script>
 </body>
