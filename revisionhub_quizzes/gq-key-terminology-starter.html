@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GQ Key Terms Starter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+:root{
+  --ink:#1a1a1a; --ink-soft:#3a3a38; --paper:#f6f3ec; --raised:#ffffff;
+  --gold:#a8862f; --gold-soft:#cdab5f; --gold-pale:#f0e6cc; --line:#d8d2c0;
+  --good:#3f6b3f; --good-bg:#e7efe0; --bad:#8c3a30; --bad-bg:#f5e3df;
+  --orange:#e2731b;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',monospace;line-height:1.45;-webkit-user-select:none;user-select:none;}
+.wrap{max-width:1600px;margin:0 auto;padding:14px 20px 16px;}
+
+/* Header */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:nowrap;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:12px;}
+.kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 4px;}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,40px);margin:0;letter-spacing:-.01em;line-height:1.05;}
+.task{font-size:clamp(14px,1.3vw,18px);color:var(--ink-soft);margin:6px 0 0;}
+.task b{color:var(--ink);}
+.head > div:first-child{flex:1;min-width:0;}
+.timer-box{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.timer{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,3.6vw,52px);min-width:3.4ch;text-align:center;background:var(--ink);color:var(--gold-soft);padding:2px 16px;border-radius:2px;font-variant-numeric:tabular-nums;}
+.timer.low{color:#ff8a5c;}
+.timer.done{animation:flash 1s steps(2) infinite;}
+@keyframes flash{50%{background:var(--bad);color:#fff;}}
+.btn{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;border:2px solid var(--ink);background:var(--raised);color:var(--ink);padding:10px 14px;border-radius:2px;cursor:pointer;min-height:46px;}
+.btn:hover{background:var(--gold-pale);}
+.btn.primary{background:var(--ink);color:#fff;}
+.btn.primary:hover{background:#333;}
+.btn.small{font-size:13px;padding:8px 10px;min-height:40px;}
+
+/* Main grid */
+.grid{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;}
+.cover-col{position:sticky;top:10px;}
+.cover{position:relative;border:3px solid var(--ink);background:#ccc;line-height:0;}
+.cover img{display:block;height:auto;width:min(38vw, calc((100vh - 300px) * 0.767));min-width:320px;}
+.region{position:absolute;border:3px solid var(--orange);background:rgba(226,115,27,.12);box-shadow:0 0 0 2px rgba(255,255,255,.8);opacity:0;transform:scale(.97);transition:opacity .25s,transform .25s;pointer-events:none;border-radius:2px;}
+.region.on{opacity:1;transform:scale(1);}
+.region .tag{position:absolute;top:-3px;left:-3px;transform:translateY(-100%);background:var(--orange);color:#fff;font-size:12px;font-weight:700;line-height:1.2;padding:3px 6px;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;}
+.region.tag-below .tag{top:auto;bottom:-3px;transform:translateY(100%);}
+.cover-note{margin-top:8px;font-size:12px;color:var(--ink-soft);line-height:1.4;}
+.cover-tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.cover-col{width:min-content;}
+@media (max-width:900px){.cover-col{width:100%;}}
+
+/* Rows */
+.rows{display:flex;flex-direction:column;gap:6px;}
+.row{display:grid;grid-template-columns:minmax(170px,23%) 1fr;gap:10px;align-items:stretch;background:var(--raised);border:2px solid var(--line);border-radius:2px;padding:4px 6px;transition:border-color .2s,background .2s;}
+.row.correct{border-color:var(--good);background:var(--good-bg);}
+.row.wrong{border-color:var(--bad);background:var(--bad-bg);}
+.row.active{outline:3px solid var(--orange);outline-offset:1px;}
+.slot{border:3px dashed var(--gold);background:var(--paper);min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:2px;cursor:pointer;padding:3px;}
+.slot.hover,.slot.target{background:var(--gold-pale);border-style:solid;}
+.row.correct .slot{border-color:var(--good);border-style:solid;background:#fff;}
+.row.wrong .slot{border-color:var(--bad);border-style:solid;background:#fff;}
+.def{font-size:clamp(13.5px,1.02vw,17px);display:flex;flex-direction:column;justify-content:center;padding:2px 4px;}
+.row.correct{cursor:pointer;}
+.def .tick{color:var(--good);font-weight:700;}
+.region.on.faint{opacity:.5;border-width:2px;box-shadow:none;}
+.region.faint .tag{display:none;}
+.on-gq{background:var(--paper);color:var(--ink-soft);line-height:1.35;font-size:clamp(12.5px,.95vw,15.5px);padding:7px 10px;border:3px solid var(--ink);border-top:none;min-height:3.9em;}
+.on-gq.show{background:var(--ink);color:#fff;border-top:0;box-shadow:inset 0 3px 0 var(--orange);}
+.on-gq b{color:var(--gold-soft);font-family:'Syne',sans-serif;text-transform:uppercase;letter-spacing:.03em;}
+.mark{font-weight:700;margin-left:6px;}
+
+/* Chips */
+.bank-wrap{margin-top:10px;background:var(--ink);padding:10px;border-radius:2px;}
+.bank-label{color:var(--gold-soft);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 8px 2px;}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;}
+.bank.hover{outline:3px dashed var(--gold-soft);outline-offset:3px;}
+.chip{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(15px,1.15vw,19px);text-transform:uppercase;letter-spacing:.02em;background:#2b4a2b;color:#fff;border:2px solid #2b4a2b;padding:8px 13px;border-radius:2px;cursor:grab;touch-action:none;min-height:46px;display:flex;align-items:center;}
+.slot .chip{width:100%;justify-content:center;padding:6px;text-align:center;min-height:40px;}
+.chip.sel{background:var(--gold);border-color:var(--ink);box-shadow:0 0 0 3px var(--gold-soft);}
+.chip.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;box-shadow:0 8px 20px rgba(0,0,0,.35);cursor:grabbing;}
+.chip.dragging{opacity:.3;}
+
+/* Footer controls */
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+.score{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;margin-left:auto;}
+.stretch{display:none;margin-top:12px;border:2px solid var(--ink);background:var(--gold-pale);padding:12px 14px;font-size:clamp(14px,1.2vw,17px);}
+.stretch.show{display:block;}
+.stretch b{font-family:'Syne',sans-serif;}
+.hint{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;}
+  .head{flex-wrap:wrap;}
+  .cover-col{position:static;max-width:440px;margin:0 auto;width:100%;}
+  .cover img{width:100%;min-width:0;}
+  .row{grid-template-columns:1fr;}
+  .wrap{padding:14px 16px 24px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div>
+      <p class="kicker">Starter · Component 1 · Magazines</p>
+      <h1>GQ Cover: Key Terminology</h1>
+      <p class="task">Match each term to its definition. <b>Do the ones you KNOW first</b>, then use elimination. Tap a term, then tap a box (or drag it).</p>
+    </div>
+    <div class="timer-box">
+      <div class="timer" id="timer">5:00</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button class="btn small" id="timerBtn">▶ Start</button>
+        <button class="btn small" id="timerReset">↺ 5 min</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="cover-col">
+      <div class="cover" id="cover">
+        <img src="gq-cover-2019.jpg" alt="British GQ, August 2019 front cover featuring Raheem Sterling with black angel wings" draggable="false">
+      </div>
+      <div class="cover-tools">
+        <button class="btn small" id="prevBtn" aria-label="Previous feature">◀</button>
+        <button class="btn small" id="nextBtn">Explore the cover ▶</button>
+        <button class="btn small" id="fsBtn">⛶ Full screen</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="rows" id="rows"></div>
+
+      <div class="bank-wrap">
+        <p class="bank-label">Word bank</p>
+        <div class="bank" id="bank"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="checkBtn">✓ Check answers</button>
+        <button class="btn" id="revealBtn">Reveal all</button>
+        <button class="btn" id="resetBtn">Reset</button>
+        <span class="hint" style="margin:0;">Tap a wrong answer to send it back.</span>
+        <div class="score" id="score"></div>
+      </div>
+
+      <div class="stretch" id="stretch">
+        <b>Stretch:</b> Write one sentence about the GQ cover using <b>three</b> of these terms. Example: <i>“The <u>main image</u> of Sterling with black wings is <u>anchored</u> by the gold serif <u>typography</u> ‘Guardian Angel’, positioning him as a hero.”</i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Terms, definitions (from the class handout) and where each appears on the GQ cover.
+  // Region values are % of the cover image: x, y, w, h.
+  var ITEMS = [
+    { term:'Strapline',
+      def:'Short phrase encapsulating the essence of the magazine, usually positioned below the masthead.',
+      ex:'<b>On GQ:</b> “GENTLEMEN’S QUARTERLY” under the masthead tells us the full name and that it is a magazine for men.',
+      r:[3,20.3,21,2.9], below:true },
+    { term:'Caption',
+      def:'Words that accompany an image and explain its meaning.',
+      ex:'<b>On GQ:</b> “Story by Alastair Campbell · Photographed by Hunter &amp; Gatti” sits under the image and tells us who made it.',
+      r:[36,93.2,46,3.6] },
+    { term:'House Style',
+      def:'Consistent use of stylistic features (e.g. fonts, layout, colour palette) throughout the magazine.',
+      ex:'<b>On GQ:</b> the limited gold, orange, black and white palette and the “+” bullets are used consistently, connoting luxury.',
+      r:[3,0.4,94,4.6], below:true },
+    { term:'Layout',
+      def:'The design of a page of a magazine, including the composition of written text, images, graphics etc.',
+      ex:'<b>On GQ:</b> Z-rule: masthead top-left, cover lines framing both sides, Sterling central and the headline across the bottom.',
+      r:[0.8,0.6,98.4,98.8], below:true },
+    { term:'Main Image',
+      def:'A key visual element of the front cover that usually dominates the page. It could be a model/celebrity or other picture that is relevant to the magazine content.',
+      ex:'<b>On GQ:</b> a long shot of Raheem Sterling with black angel wings, looking down at the reader to be admired.',
+      r:[22,9,58,88] },
+    { term:'Anchorage',
+      def:'Where written text is used to ‘pin down’ the meaning of an image.',
+      ex:'<b>On GQ:</b> “Guardian Angel” fixes the meaning of the black wings: Sterling is a protector and hero, not a fallen angel.',
+      r:[8,62.5,87,29] },
+    { term:'Typography',
+      def:'The visual appearance of written text, including the font style, size, spacing etc.',
+      ex:'<b>On GQ:</b> the thin, elegant serif of the Westminster quote contrasts with the bold sans-serif cover lines.',
+      r:[67,42,31,15] },
+    { term:'Masthead',
+      def:'The title of the magazine, usually positioned at the top of the front cover and on the contents page, it establishes a sense of the magazine’s brand identity.',
+      ex:'<b>On GQ:</b> huge gold “GQ” top-left. Sterling overlaps it: the brand is so well known it can still be recognised.',
+      r:[1.5,0.5,62,19.6], below:true },
+    { term:'Cover Lines',
+      def:'Used on the front cover to give readers an insight into the content and main articles in the magazine.',
+      ex:'<b>On GQ:</b> “Speak no evil”, “74 minutes in the insane… life of Machine Gun Kelly” and “Picture exclusive!”',
+      r:[3,28.8,28,30.5] }
+  ];
+
+  var rowsEl = document.getElementById('rows');
+  var bankEl = document.getElementById('bank');
+  var coverEl = document.getElementById('cover');
+  var scoreEl = document.getElementById('score');
+  var stretchEl = document.getElementById('stretch');
+  var selected = null;   // chip element selected by tap
+  var active = -1;       // feature currently highlighted on the cover
+  var walk = -1;         // explore-the-cover step
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+  // Build regions on cover
+  ITEMS.forEach(function(it, i){
+    var d = document.createElement('div');
+    d.className = 'region' + (it.below ? ' tag-below' : '');
+    d.id = 'reg' + i;
+    d.style.left = it.r[0]+'%'; d.style.top = it.r[1]+'%';
+    d.style.width = it.r[2]+'%'; d.style.height = it.r[3]+'%';
+    d.innerHTML = '<span class="tag">'+it.term+'</span>';
+    coverEl.appendChild(d);
+  });
+
+  var onGq = document.createElement('div');
+  var NOTE = 'British GQ, August 2019. Correct answers light up on the cover: tap a correct row to see the GQ example.';
+  onGq.className = 'on-gq'; coverEl.parentNode.insertBefore(onGq, coverEl.nextSibling);
+
+  // Build rows (definitions in handout order)
+  ITEMS.forEach(function(it, i){
+    var row = document.createElement('div');
+    row.className = 'row'; row.dataset.idx = i;
+    row.innerHTML = '<div class="slot" data-idx="'+i+'"></div>'+
+      '<div class="def"><div>'+it.def+'</div></div>';
+    rowsEl.appendChild(row);
+    row.addEventListener('click', function(e){
+      if(e.target.closest('.slot')) return;
+      if(row.classList.contains('correct')){ walk = -1; setActive(i); }
+    });
+  });
+
+  function makeChip(i){
+    var c = document.createElement('div');
+    c.className = 'chip'; c.dataset.idx = i; c.textContent = ITEMS[i].term;
+    attachPointer(c);
+    return c;
+  }
+
+  function fillBank(){
+    bankEl.innerHTML = '';
+    shuffle(ITEMS.map(function(_,i){return i;})).forEach(function(i){ bankEl.appendChild(makeChip(i)); });
+  }
+
+  function clearMarks(row){ row.classList.remove('correct','wrong'); }
+
+  function placeInSlot(chip, slot){
+    var existing = slot.querySelector('.chip');
+    if(existing && existing !== chip){ bankEl.appendChild(existing); }
+    var oldSlot = chip.parentElement && chip.parentElement.classList.contains('slot') ? chip.parentElement : null;
+    slot.appendChild(chip);
+    clearMarks(slot.parentElement);
+    if(oldSlot && oldSlot !== slot) clearMarks(oldSlot.parentElement);
+    deselect(); syncRegions(); updateScore(false);
+  }
+  function toBank(chip){
+    var oldSlot = chip.parentElement && chip.parentElement.classList.contains('slot') ? chip.parentElement : null;
+    bankEl.appendChild(chip);
+    if(oldSlot) clearMarks(oldSlot.parentElement);
+    deselect(); syncRegions(); updateScore(false);
+  }
+
+  function select(chip){
+    deselect(); selected = chip; chip.classList.add('sel');
+    document.querySelectorAll('.slot').forEach(function(s){ s.classList.add('target'); });
+  }
+  function deselect(){
+    if(selected) selected.classList.remove('sel');
+    selected = null;
+    document.querySelectorAll('.slot.target').forEach(function(s){ s.classList.remove('target'); });
+  }
+
+  // Tap on a slot (when nothing was dragged)
+  rowsEl.addEventListener('click', function(e){
+    var slot = e.target.closest('.slot');
+    if(!slot) return;
+    if(selected){ placeInSlot(selected, slot); return; }
+    var chip = slot.querySelector('.chip');
+    if(chip && slot.parentElement.classList.contains('wrong')) toBank(chip);
+    else if(chip) select(chip);
+  });
+  bankEl.addEventListener('click', function(e){
+    if(e.target === bankEl && selected && selected.parentElement.classList.contains('slot')) toBank(selected);
+  });
+
+  // Pointer drag + tap-to-select
+  function attachPointer(chip){
+    chip.addEventListener('pointerdown', function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      var sx = e.clientX, sy = e.clientY, ghost = null, moved = false, hoverEl = null;
+      var rect = chip.getBoundingClientRect();
+      var ox = sx - rect.left, oy = sy - rect.top;
+
+      function move(ev){
+        if(!moved && Math.hypot(ev.clientX-sx, ev.clientY-sy) < 8) return;
+        if(!moved){
+          moved = true; deselect();
+          ghost = chip.cloneNode(true); ghost.classList.add('ghost');
+          ghost.style.width = rect.width+'px';
+          document.body.appendChild(ghost); chip.classList.add('dragging');
+        }
+        ghost.style.left = (ev.clientX-ox)+'px'; ghost.style.top = (ev.clientY-oy)+'px';
+        var under = document.elementFromPoint(ev.clientX, ev.clientY);
+        var tgt = under ? (under.closest('.slot') || under.closest('.bank')) : null;
+        if(tgt !== hoverEl){ if(hoverEl) hoverEl.classList.remove('hover'); hoverEl = tgt; if(tgt) tgt.classList.add('hover'); }
+      }
+      function up(ev){
+        document.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerup', up);
+        document.removeEventListener('pointercancel', up);
+        if(hoverEl) hoverEl.classList.remove('hover');
+        if(moved){
+          ghost.remove(); chip.classList.remove('dragging');
+          if(hoverEl && hoverEl.classList.contains('slot')) placeInSlot(chip, hoverEl);
+          else if(hoverEl && hoverEl.classList.contains('bank')) toBank(chip);
+        } else {
+          // tap
+          var inSlot = chip.parentElement.classList.contains('slot');
+          if(inSlot && chip.parentElement.parentElement.classList.contains('wrong')){ toBank(chip); return; }
+          if(selected === chip){ deselect(); return; }
+          if(selected && inSlot){ placeInSlot(selected, chip.parentElement); return; }
+          select(chip);
+        }
+      }
+      document.addEventListener('pointermove', move);
+      document.addEventListener('pointerup', up);
+      document.addEventListener('pointercancel', up);
+    });
+    // stop the row click handler double-firing for taps on chips in slots
+    chip.addEventListener('click', function(e){ e.stopPropagation(); });
+  }
+
+  // Regions: correct answers show faintly; the active one is labelled with its GQ example
+  function syncRegions(){
+    ITEMS.forEach(function(_,i){
+      var reg = document.getElementById('reg'+i);
+      var row = rowsEl.children[i];
+      var isActive = i === active;
+      var isCorrect = row.classList.contains('correct');
+      reg.classList.toggle('on', isActive || (isCorrect && walk < 0));
+      reg.classList.toggle('faint', !isActive);
+      row.classList.toggle('active', isActive);
+    });
+    if(active >= 0){ onGq.innerHTML = '<b>'+ITEMS[active].term+'</b> '+ITEMS[active].ex.replace('<b>On GQ:</b> ',''); onGq.classList.add('show'); }
+    else { onGq.textContent = NOTE; onGq.classList.remove('show'); }
+  }
+  function setActive(i){ active = i; syncRegions(); }
+
+  function updateScore(show){
+    var correct = rowsEl.querySelectorAll('.row.correct').length;
+    scoreEl.textContent = show || correct ? correct + ' / ' + ITEMS.length : '';
+    stretchEl.classList.toggle('show', correct === ITEMS.length);
+  }
+
+  function check(){
+    deselect();
+    Array.prototype.forEach.call(rowsEl.children, function(row){
+      var chip = row.querySelector('.chip');
+      clearMarks(row);
+      if(!chip) return;
+      row.classList.add(chip.dataset.idx === row.dataset.idx ? 'correct' : 'wrong');
+    });
+    if(active >= 0 && !rowsEl.children[active].classList.contains('correct')) active = -1;
+    syncRegions(); updateScore(true);
+  }
+
+  function reveal(){
+    deselect();
+    Array.prototype.forEach.call(rowsEl.children, function(row){
+      var slot = row.querySelector('.slot');
+      var idx = row.dataset.idx;
+      var chip = document.querySelector('.chip[data-idx="'+idx+'"]:not(.ghost)');
+      var existing = slot.querySelector('.chip');
+      if(existing && existing !== chip) bankEl.appendChild(existing);
+      slot.appendChild(chip);
+    });
+    check();
+  }
+
+  function reset(){
+    deselect(); active = -1; walk = -1;
+    document.getElementById('nextBtn').textContent = 'Explore the cover ▶';
+    Array.prototype.forEach.call(rowsEl.children, function(row){ clearMarks(row); row.querySelector('.slot').innerHTML=''; });
+    fillBank(); syncRegions(); updateScore(false);
+  }
+
+  document.getElementById('checkBtn').onclick = check;
+  document.getElementById('revealBtn').onclick = reveal;
+  document.getElementById('resetBtn').onclick = reset;
+  // Explore the cover: step through every feature (for discussion after the starter)
+  function step(d){
+    walk = walk < 0 ? (d > 0 ? 0 : ITEMS.length-1) : (walk + d + ITEMS.length) % ITEMS.length;
+    document.getElementById('nextBtn').textContent = 'Next ▶ ('+(walk+1)+'/'+ITEMS.length+')';
+    setActive(walk);
+  }
+  document.getElementById('nextBtn').onclick = function(){ step(1); };
+  document.getElementById('prevBtn').onclick = function(){ step(-1); };
+  document.getElementById('fsBtn').onclick = function(){
+    try{
+      if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }catch(e){}
+  };
+
+  // Timer
+  var LEN = 300, left = LEN, tick = null;
+  var tEl = document.getElementById('timer'), tBtn = document.getElementById('timerBtn');
+  function draw(){
+    var m = Math.floor(left/60), s = left%60;
+    tEl.textContent = m+':'+(s<10?'0':'')+s;
+    tEl.classList.toggle('low', left<=60 && left>0);
+    tEl.classList.toggle('done', left===0);
+  }
+  function stop(){ clearInterval(tick); tick=null; tBtn.textContent = left===LEN ? '▶ Start' : '▶ Resume'; }
+  tBtn.onclick = function(){
+    if(tick){ stop(); return; }
+    if(left===0) left = LEN;
+    tBtn.textContent = '❚❚ Pause';
+    tick = setInterval(function(){ left--; draw(); if(left<=0){ left=0; draw(); clearInterval(tick); tick=null; tBtn.textContent='▶ Restart'; } },1000);
+  };
+  document.getElementById('timerReset').onclick = function(){ clearInterval(tick); tick=null; left=LEN; draw(); tBtn.textContent='▶ Start'; };
+
+  fillBank(); draw(); syncRegions();
+})();
+</script>
+</body>
+</html>
